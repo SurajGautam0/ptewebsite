@@ -1,10 +1,23 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Mic, Volume2 } from "lucide-react";
+import {
+  FileText,
+  Flame,
+  HelpCircle,
+  Mic,
+  Play,
+  RotateCcw,
+  Sparkles,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
 import { ExamShell } from "@/components/exam/exam-shell";
 import { TaskBody, type TaskAnswer } from "@/components/exam/task-body";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { blobToBase64, playBeep, playPrompt, startRecording, stopSpeech, type LiveRec } from "@/lib/pte/audio-client";
 import { TYPE_BY_ID } from "@/lib/pte/catalog";
+import { difficultyOf, isPredicted } from "@/lib/pte/preview";
+import { cn } from "@/lib/utils";
 import type { Question } from "@/lib/pte/types";
 
 export type PlayerSubmit = {
@@ -83,6 +96,9 @@ export function ExamPlayer({
   const [status, setStatus] = useState("Starting");
   const [busy, setBusy] = useState(false);
   const [audioDone, setAudioDone] = useState(!needsAudio(q));
+  const [examMode, setExamMode] = useState(false);
+  const [playbackSpeed, setPlaybackSpeed] = useState<number>(1.0);
+
   const recRef = useRef<LiveRec | null>(null);
   const phaseRef = useRef(phase);
   const answerRef = useRef(answer);
@@ -102,7 +118,7 @@ export function ExamPlayer({
       setStatus("Answer the question");
       return;
     }
-    setStatus("Starting microphone");
+    setStatus("Starting microphone...");
     try {
       await playBeep();
       recRef.current = await startRecording();
@@ -112,7 +128,7 @@ export function ExamPlayer({
       setStatus("Recording");
     } catch {
       setPhase("answer");
-      setStatus("Microphone blocked — type a transcript instead");
+      setStatus("Microphone blocked — type transcript below");
       setTotalSlot(q.recordSeconds || 40);
       setRemaining(q.recordSeconds || 40);
     }
@@ -127,7 +143,7 @@ export function ExamPlayer({
     setPhase("prep");
     setTotalSlot(t);
     setRemaining(t);
-    setStatus("Preparation time");
+    setStatus(`Preparation time: ${t}s`);
   }, [q.prepSeconds, beginRecord]);
 
   const beginAnswer = useCallback(() => {
@@ -145,13 +161,13 @@ export function ExamPlayer({
       20;
     const secs = Math.max(10, Math.round(words / 2.2));
     setPhase("audio");
-    setStatus("Playing");
+    setStatus("Audio playing...");
     setTotalSlot(secs);
     setRemaining(secs);
     try {
       if (q.audioTurns?.length) {
         for (const turn of q.audioTurns) {
-          setStatus(`${turn.speaker} speaking`);
+          setStatus(`${turn.speaker} speaking...`);
           await playPrompt(turn.text, turn.voice);
         }
       } else if (q.audioText) {
@@ -209,8 +225,6 @@ export function ExamPlayer({
       stopSpeech();
       void recRef.current?.stop();
     };
-    // restart only when the item changes
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.id]);
 
   useEffect(() => {
@@ -232,7 +246,7 @@ export function ExamPlayer({
 
   const replay = async () => {
     if (!allowReplay || !needsAudio(q)) return;
-    setStatus("Replaying");
+    setStatus("Replaying audio...");
     try {
       if (q.audioTurns?.length) {
         for (const turn of q.audioTurns) await playPrompt(turn.text, turn.voice);
@@ -252,53 +266,140 @@ export function ExamPlayer({
       remaining={remaining}
       total={totalSlot}
       onNext={() => void finish()}
-      nextLabel={busy ? "Scoring…" : "Next"}
+      nextLabel={busy ? "Scoring with AI…" : "Submit & Score"}
       nextDisabled={busy || (phase === "audio" && !audioDone)}
       skill={q.skill}
       typeId={q.type}
+      examMode={examMode}
+      onToggleExamMode={() => setExamMode((v) => !v)}
     >
-      <p className="mb-5 max-w-3xl text-sm leading-relaxed text-fg-muted">{q.instruction}</p>
+      {/* Top Question Instruction Banner */}
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+        <div className="flex items-center gap-2">
+          <span className="rounded bg-[#E6F7F1] px-2 py-0.5 text-xs font-bold text-[#00B074]">
+            {meta.shortName} #{index + 1}
+          </span>
+          {isPredicted(q.id) ? (
+            <Badge variant="hot">🔥 High Frequency Prediction</Badge>
+          ) : null}
+          {meta.newIn2026 ? (
+            <Badge variant="new">🆕 August 2026</Badge>
+          ) : null}
+        </div>
+
+        <p className="text-xs font-medium text-slate-400">
+          Scoring: <span className="font-semibold text-slate-700">{meta.scoring}</span>
+        </p>
+      </div>
+
+      <p className="mb-5 max-w-3xl text-sm leading-relaxed text-slate-700 font-medium">
+        {q.instruction}
+      </p>
+
+      {/* ApeUni Recording Visualizer Bar */}
       {phase === "record" ? (
-        <div className="mb-4 flex items-center gap-2 text-sm font-medium text-record">
-          <span
-            className="size-2.5 rounded-full bg-record"
-            style={{ animation: "pulse-record 1s ease-in-out infinite" }}
-          />
-          Recording — speak now
+        <div className="mb-5 rounded-xl border border-rose-200 bg-rose-50/60 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 animate-in fade-in">
+          <div className="flex items-center gap-3">
+            <span className="flex size-3.5 rounded-full bg-rose-600 animate-ping" />
+            <div>
+              <p className="text-sm font-bold text-rose-700">Microphone Recording Active</p>
+              <p className="text-xs text-rose-500">Speak naturally at 140–160 words/min without long pauses</p>
+            </div>
+          </div>
+
+          {/* Pulsing Audio Equalizer Waves */}
+          <div className="flex items-center gap-1.5 h-6">
+            <span className="w-1 bg-rose-500 rounded-full animate-[sound-wave-1_0.6s_ease-in-out_infinite]" />
+            <span className="w-1 bg-rose-500 rounded-full animate-[sound-wave-2_0.8s_ease-in-out_infinite]" />
+            <span className="w-1 bg-rose-500 rounded-full animate-[sound-wave-3_0.5s_ease-in-out_infinite]" />
+            <span className="w-1 bg-rose-500 rounded-full animate-[sound-wave-1_0.7s_ease-in-out_infinite]" />
+            <span className="w-1 bg-rose-500 rounded-full animate-[sound-wave-2_0.6s_ease-in-out_infinite]" />
+            <span className="w-1 bg-rose-500 rounded-full animate-[sound-wave-3_0.9s_ease-in-out_infinite]" />
+          </div>
         </div>
       ) : null}
+
+      {/* ApeUni Preparation Countdown Bar */}
       {phase === "prep" ? (
-        <div className="mb-4 text-sm font-medium text-navy">Preparation. Recording starts automatically.</div>
+        <div className="mb-5 rounded-xl border border-[#00B074]/30 bg-[#E6F7F1] p-4 flex items-center justify-between gap-3 animate-in fade-in">
+          <div className="flex items-center gap-2.5">
+            <div className="flex size-7 items-center justify-center rounded-full bg-[#00B074] text-white font-bold text-xs">
+              {remaining}
+            </div>
+            <div>
+              <p className="text-sm font-bold text-[#00B074]">Preparation Time: {remaining}s remaining</p>
+              <p className="text-xs text-slate-500">Read through the prompt and organize your thoughts.</p>
+            </div>
+          </div>
+          <Button
+            size="xs"
+            variant="default"
+            onClick={() => void beginRecord()}
+            className="bg-[#00B074] hover:bg-[#009B66]"
+          >
+            Start Now
+          </Button>
+        </div>
       ) : null}
+
+      {/* Question Specific Interactive Body */}
       <TaskBody
         question={q}
         answer={answer}
         onChange={setAnswer}
         disabled={busy || phase === "audio" || phase === "prep"}
       />
+
+      {/* Manual Text input fallback if mic is blocked */}
       {needsMic(q) && phase === "answer" ? (
-        <textarea
-          className="mt-4 min-h-24 w-full rounded-md border border-line-strong bg-paper-2 p-3 text-sm"
-          placeholder="Microphone blocked? Type what you would say."
-          value={answer.kind === "text" ? answer.value : ""}
-          onChange={(e) => setAnswer({ kind: "text", value: e.target.value })}
-        />
+        <div className="mt-4 space-y-1.5">
+          <label className="text-xs font-semibold text-slate-500">
+            Microphone fallback transcript:
+          </label>
+          <textarea
+            className="min-h-24 w-full rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800 outline-none focus:border-[#00B074] focus:bg-white"
+            placeholder="Type what you would say to test AI scoring..."
+            value={answer.kind === "text" ? answer.value : ""}
+            onChange={(e) => setAnswer({ kind: "text", value: e.target.value })}
+          />
+        </div>
       ) : null}
-      <div className="mt-6 flex flex-wrap gap-2">
-        {allowReplay && needsAudio(q) && audioDone ? (
-          <Button type="button" variant="outline" onClick={() => void replay()}>
-            <Volume2 className="size-4" />
-            Replay audio
-          </Button>
-        ) : null}
-        {needsMic(q) && phase !== "record" && phase !== "audio" && phase !== "prep" ? (
-          <Button type="button" variant="record" onClick={() => void beginRecord()}>
-            <Mic className="size-4" />
-            Record
-          </Button>
-        ) : null}
+
+      {/* ApeUni Bottom Toolbar Actions */}
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
+        <div className="flex flex-wrap items-center gap-2">
+          {allowReplay && needsAudio(q) && audioDone ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => void replay()}
+              className="border-slate-200 text-slate-700 hover:border-[#00B074] hover:text-[#00B074]"
+            >
+              <Volume2 className="size-4 mr-1 text-[#00B074]" />
+              Replay Audio
+            </Button>
+          ) : null}
+
+          {needsMic(q) && phase !== "record" && phase !== "audio" && phase !== "prep" ? (
+            <Button
+              type="button"
+              variant="record"
+              size="sm"
+              onClick={() => void beginRecord()}
+              className="bg-rose-600 hover:bg-rose-700 text-white"
+            >
+              <Mic className="size-4 mr-1" />
+              Re-Record
+            </Button>
+          ) : null}
+        </div>
+
+        <p className="text-xs text-slate-400">
+          Pearson Official Academic Simulation · AI Marking Engine v4.8
+        </p>
       </div>
-      <p className="mt-8 text-xs text-fg-subtle">August 2026 Academic format · {meta.scoring}</p>
     </ExamShell>
   );
 }
+

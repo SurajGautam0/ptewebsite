@@ -1,77 +1,118 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { n as require_react } from "../_libs/@radix-ui/react-compose-refs+[...].mjs";
-import { _ as Link, y as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
-import { a as Mic, c as ChevronUp, l as ChevronDown, n as Volume2, s as Clock3, t as X } from "../_libs/lucide-react.mjs";
-import { c as formatClock, f as wordCount, n as Button, o as clamp, s as cn } from "./store-CKgQe2ka.mjs";
-import { a as scoreWritingLocal, i as scoreSpeakingLocal, r as scoreObjective } from "./scoring-DfNOoZ4J.mjs";
+import { _ as Link, b as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
+import { A as Check, C as Clock3, E as ChevronUp, h as Mic, k as ChevronDown, n as X, r as Volume2 } from "../_libs/lucide-react.mjs";
+import { C as clamp, M as wordCount, T as formatClock, c as scoreWritingLocal, f as Badge, o as scoreObjective, p as Button, s as scoreSpeakingLocal, v as TYPE_BY_ID, w as cn } from "./router-BHjHNtZ6.mjs";
 import { n as TSS_SERVER_FUNCTION, r as getServerFnById, t as createServerFn } from "./ssr.mjs";
-import { s as TYPE_BY_ID } from "./router-RYexHNm7.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/grade-K8mmlNP4.js
+import { n as isPredicted } from "./preview-D_eTqVdW.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/grade-D6czB0wc.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
-function ExamShell({ typeName, itemLabel, status, remaining, total, onNext, nextLabel = "Next", nextDisabled, children }) {
+function ExamShell({ typeName, itemLabel, status, remaining, total, onNext, nextLabel = "Next", nextDisabled, skill, typeId, examMode = false, onToggleExamMode, children }) {
 	const ratio = total > 0 ? remaining / total : 0;
+	const isRecording = status.toLowerCase().includes("recording");
+	const isPrep = status.toLowerCase().includes("prep") || status.toLowerCase().includes("start");
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "flex min-h-dvh flex-col bg-paper-2 text-fg",
+		className: "flex min-h-dvh flex-col bg-[#F4F6F9] text-slate-800",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
-				className: "bg-navy text-on-ink",
+				className: "sticky top-0 z-30 border-b border-slate-200 bg-white shadow-xs",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "mx-auto flex h-12 max-w-5xl items-center justify-between gap-3 px-3 sm:px-4",
+					className: "mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-3 sm:px-4",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex min-w-0 items-center gap-3",
+						className: "flex min-w-0 items-center gap-2.5",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
-							to: "/",
-							className: "grid size-9 place-items-center rounded-sm text-on-ink-muted hover:bg-navy-2 hover:text-on-ink",
-							"aria-label": "Exit",
+							to: "/practice/$skill/$type",
+							params: {
+								skill,
+								type: typeId
+							},
+							className: "flex size-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700",
+							"aria-label": "Exit Practice",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "size-4" })
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "min-w-0",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "truncate font-medium leading-tight",
-								children: typeName
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-xs text-on-ink-muted",
-								children: itemLabel
+							className: "flex items-center gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "rounded bg-[#E6F7F1] px-2 py-0.5 text-xs font-bold text-[#00B074]",
+								children: "APEUni"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "min-w-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "truncate text-xs font-bold text-slate-800 sm:text-sm",
+									children: typeName
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-[11px] font-medium text-slate-400",
+									children: itemLabel
+								})]
 							})]
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center gap-3",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "hidden items-center gap-1.5 font-mono text-sm tabular-nums sm:flex",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock3, { className: "size-3.5 text-steel-2" }), formatClock(remaining)]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-							variant: "steel",
-							size: "sm",
-							onClick: onNext,
-							disabled: nextDisabled,
-							children: nextLabel
-						})]
+						children: [
+							onToggleExamMode ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: onToggleExamMode,
+								className: "hidden items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-white sm:flex",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: examMode ? "font-bold text-orange-600" : "font-bold text-[#00B074]",
+									children: examMode ? "Exam Mode (Strict)" : "Practice Mode (AI)"
+								})
+							}) : null,
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-xs font-bold tabular-nums text-slate-700 sm:text-sm",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock3, { className: remaining <= 5 ? "size-3.5 text-rose-500 animate-pulse" : "size-3.5 text-slate-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: remaining <= 5 ? "text-rose-600 font-bold" : "",
+									children: formatClock(remaining)
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+								size: "sm",
+								className: "bg-[#00B074] hover:bg-[#009B66] text-white font-semibold",
+								onClick: onNext,
+								disabled: nextDisabled,
+								children: nextLabel
+							})
+						]
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "h-1 bg-navy-2",
+					className: "h-1 w-full bg-slate-100",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "exam-progress h-full bg-steel-2 transition-[transform] duration-200",
-						style: { transform: `scaleX(${ratio})` }
+						className: "exam-progress h-full transition-[transform] duration-200 ease-linear",
+						style: {
+							transform: `scaleX(${ratio})`,
+							backgroundColor: isRecording ? "#EF4444" : isPrep ? "#00B074" : "#FF9800"
+						}
 					})
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "border-b border-line bg-paper px-3 py-2 sm:px-4",
+				className: "border-b border-slate-200 bg-white px-3 py-2 text-xs sm:px-4",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "mx-auto flex max-w-5xl items-center justify-between gap-3",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-xs font-medium uppercase tracking-wider text-fg-subtle",
-						children: status
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "flex items-center gap-2",
+						children: isRecording ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "flex items-center gap-1.5 font-bold text-rose-600",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "size-2 rounded-full bg-rose-600 animate-ping" }), "Recording in progress — Speak clearly into the microphone"]
+						}) : isPrep ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "font-semibold text-[#00B074] flex items-center gap-1.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock3, { className: "size-3.5" }), "Preparation time: Recording will begin automatically"]
+						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "font-semibold text-slate-600",
+							children: status
+						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "font-mono text-sm tabular-nums text-fg sm:hidden",
+						className: "font-mono text-xs tabular-nums text-slate-500 sm:hidden",
 						children: formatClock(remaining)
 					})]
 				})
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("main", {
-				className: "mx-auto flex w-full max-w-5xl flex-1 flex-col px-3 py-5 sm:px-4 sm:py-8",
-				children
+				className: "mx-auto flex w-full max-w-5xl flex-1 flex-col px-3 py-4 sm:px-4 sm:py-6",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "flex-1 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-7",
+					children
+				})
 			})
 		]
 	});
@@ -331,23 +372,41 @@ function TaskBody({ question, answer, onChange, disabled }) {
 	const q = question;
 	if (q.type === "intro") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PromptCard, { text: q.prompt });
 	if (q.type === "ra") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Passage, { text: q.text });
-	if (q.type === "rs" || q.type === "asq" || q.type === "wfd") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-		className: "text-sm text-fg-muted",
-		children: "The audio plays automatically. You will hear it only once in exam conditions."
+	if (q.type === "rs" || q.type === "asq" || q.type === "wfd") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "rounded-xl border border-slate-200 bg-slate-50/80 p-6 text-center",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+			className: "text-sm font-medium text-slate-600",
+			children: "Audio prompt plays automatically. Listen carefully once."
+		}), q.type === "wfd" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "mt-4 text-left",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+				className: "text-xs font-semibold text-slate-500",
+				children: "Type the exact sentence you heard:"
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+				className: "mt-1.5 min-h-28 w-full rounded-xl border border-slate-200 bg-white p-3.5 text-base text-slate-800 outline-none focus:border-[#00B074] focus:ring-2 focus:ring-[#00B074]/20",
+				value: textOf(answer),
+				disabled,
+				onChange: (e) => onChange({
+					kind: "text",
+					value: e.target.value
+				}),
+				placeholder: "Type the sentence here..."
+			})]
+		}) : null]
 	});
 	if (q.type === "di") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExamChart, { data: q.chart });
 	if (q.type === "rtl") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PromptCard, {
-		kicker: "Lecture",
+		kicker: "Lecture Topic",
 		text: q.lectureTitle,
-		hint: "Take notes while the lecture plays. You cannot replay it in a mock test."
+		hint: "Take notes on key ideas and details while the lecture plays."
 	});
 	if (q.type === "sgd") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PromptCard, {
-		kicker: "Discussion topic",
+		kicker: "Group Discussion Topic",
 		text: q.topic,
-		hint: "Three speakers. Cover every viewpoint in your summary."
+		hint: "Three speakers will discuss this topic. Summarize all three viewpoints in your response."
 	});
 	if (q.type === "rts") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PromptCard, {
-		kicker: "Situation",
+		kicker: "Real-Life Situation",
 		text: q.situation
 	});
 	if (q.type === "swt") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WriteBox, {
@@ -360,8 +419,8 @@ function TaskBody({ question, answer, onChange, disabled }) {
 		min: q.minWords,
 		max: q.maxWords,
 		disabled,
-		rows: 4,
-		placeholder: "Write one sentence of 5–75 words."
+		rows: 5,
+		placeholder: "Write a single summary sentence of 5–75 words that expresses the key point of the passage."
 	});
 	if (q.type === "essay") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WriteBox, {
 		passage: q.prompt,
@@ -374,7 +433,7 @@ function TaskBody({ question, answer, onChange, disabled }) {
 		max: q.maxWords,
 		disabled,
 		rows: 12,
-		placeholder: "Write 200–300 words."
+		placeholder: "Write 200–300 words. Support your opinion with clear reasons and examples."
 	});
 	if (q.type === "sst") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WriteBox, {
 		value: textOf(answer),
@@ -386,14 +445,14 @@ function TaskBody({ question, answer, onChange, disabled }) {
 		max: q.maxWords,
 		disabled,
 		rows: 8,
-		placeholder: "Write 50–70 words."
+		placeholder: "Write a 50–70 word summary of the spoken lecture."
 	});
 	if (q.type === "rwfib") {
 		const list = listOf(answer, q.blanks.length);
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-			className: "font-display text-lg leading-relaxed text-fg",
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "rounded-xl border border-slate-200 bg-white p-5 leading-loose text-slate-800 sm:text-lg",
 			children: q.segments.map((seg, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [seg, q.blanks[i] ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
-				className: "mx-1 inline-block h-9 min-w-36 rounded-sm border border-line-strong bg-paper-2 px-2 text-base",
+				className: "mx-1 inline-block h-8 min-w-32 rounded-md border border-slate-300 bg-slate-50 px-2 text-sm font-medium text-slate-800 outline-none focus:border-[#00B074] focus:bg-white",
 				value: list[i] ?? "",
 				disabled,
 				onChange: (e) => {
@@ -406,7 +465,7 @@ function TaskBody({ question, answer, onChange, disabled }) {
 				},
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
 					value: "",
-					children: "Select"
+					children: "-- Select --"
 				}), q.blanks[i].options.map((o) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
 					value: o,
 					children: o
@@ -426,10 +485,10 @@ function TaskBody({ question, answer, onChange, disabled }) {
 	});
 	if (q.type === "lfib") {
 		const list = listOf(answer, q.answers.length);
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-			className: "text-base leading-relaxed text-fg",
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "rounded-xl border border-slate-200 bg-white p-5 leading-loose text-slate-800 sm:text-base",
 			children: q.segments.map((seg, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [seg, i < q.answers.length ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-				className: "mx-1 inline-block h-9 w-32 rounded-sm border border-line-strong bg-paper-2 px-2 text-sm",
+				className: "mx-1 inline-block h-8 w-32 rounded-md border border-slate-300 bg-slate-50 px-2 text-sm font-medium text-slate-800 outline-none focus:border-[#00B074] focus:bg-white",
 				value: list[i] ?? "",
 				disabled,
 				onChange: (e) => {
@@ -446,18 +505,18 @@ function TaskBody({ question, answer, onChange, disabled }) {
 	if (q.type === "rmcma" || q.type === "rmcsa" || q.type === "lmcma" || q.type === "lmcsa" || q.type === "hcs" || q.type === "smw") {
 		const selected = new Set(listOf(answer, 0));
 		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "space-y-4",
+			className: "space-y-5",
 			children: [
 				q.passage ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Passage, { text: q.passage }) : null,
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "font-medium text-fg",
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "rounded-lg bg-slate-50 p-3 text-sm font-bold text-slate-800",
 					children: q.prompt
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
-					className: "space-y-2",
+					className: "space-y-2.5",
 					children: q.options.map((opt) => {
 						const on = selected.has(opt);
-						return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							disabled,
 							onClick: () => {
@@ -474,8 +533,11 @@ function TaskBody({ question, answer, onChange, disabled }) {
 									value: [opt]
 								});
 							},
-							className: cn("w-full rounded-md px-4 py-3 text-left text-sm leading-relaxed shadow-[var(--shadow-border)] transition-colors duration-150", on ? "bg-navy text-on-ink" : "bg-paper-2 text-fg hover:bg-paper"),
-							children: opt
+							className: cn("flex w-full items-start gap-3 rounded-xl border p-3.5 text-left text-sm leading-relaxed transition-all", on ? "border-[#00B074] bg-[#E6F7F1] text-slate-900 font-medium shadow-xs" : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"),
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: cn("mt-0.5 flex size-5 shrink-0 items-center justify-center rounded border transition-colors", q.multiple ? "rounded-md" : "rounded-full", on ? "border-[#00B074] bg-[#00B074] text-white" : "border-slate-300 bg-white"),
+								children: on ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "size-3" }) : null
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: opt })]
 						}) }, opt);
 					})
 				})
@@ -498,41 +560,51 @@ function TaskBody({ question, answer, onChange, disabled }) {
 				value: next
 			});
 		};
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ol", {
-			className: "space-y-2",
-			children: ids.map((id, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
-				className: "flex gap-2",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex flex-col",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						className: "grid size-9 place-items-center rounded-sm text-fg-muted hover:bg-paper-3",
-						onClick: () => move(i, -1),
-						disabled: disabled || i === 0,
-						"aria-label": "Move up",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronUp, { className: "size-4" })
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						className: "grid size-9 place-items-center rounded-sm text-fg-muted hover:bg-paper-3",
-						onClick: () => move(i, 1),
-						disabled: disabled || i === ids.length - 1,
-						"aria-label": "Move down",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: "size-4" })
-					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex-1 rounded-md bg-paper-2 px-4 py-3 text-sm leading-relaxed shadow-[var(--shadow-border)]",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "mr-2 font-mono text-xs text-fg-subtle",
-						children: i + 1
-					}), byId[id]?.text]
-				})]
-			}, id))
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "space-y-3",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "text-xs text-slate-500 font-medium",
+				children: "Use the arrow buttons to arrange the paragraphs into their original chronological order:"
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ol", {
+				className: "space-y-2.5",
+				children: ids.map((id, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+					className: "flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white p-3 shadow-xs hover:border-[#00B074]",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-col gap-0.5 shrink-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								className: "flex size-7 items-center justify-center rounded text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30",
+								onClick: () => move(i, -1),
+								disabled: disabled || i === 0,
+								"aria-label": "Move up",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronUp, { className: "size-4" })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								className: "flex size-7 items-center justify-center rounded text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30",
+								onClick: () => move(i, 1),
+								disabled: disabled || i === ids.length - 1,
+								"aria-label": "Move down",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: "size-4" })
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "flex size-7 shrink-0 items-center justify-center rounded-lg bg-[#E6F7F1] text-xs font-bold text-[#00B074]",
+							children: i + 1
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "flex-1 text-sm text-slate-800 leading-relaxed",
+							children: byId[id]?.text
+						})
+					]
+				}, id))
+			})]
 		});
 	}
 	if (q.type === "hiw") {
 		const clicked = new Set(answer.kind === "index" ? answer.value : []);
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-			className: "font-display text-lg leading-8 text-fg",
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "rounded-xl border border-slate-200 bg-white p-5 leading-loose text-slate-800 sm:text-lg",
 			children: q.words.map((w, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 				type: "button",
 				disabled,
@@ -545,21 +617,11 @@ function TaskBody({ question, answer, onChange, disabled }) {
 						value: [...next]
 					});
 				},
-				className: cn("mr-1 rounded-sm px-0.5", clicked.has(i) ? "bg-record/15 text-record underline decoration-2" : "hover:bg-paper-3"),
+				className: cn("mr-1.5 rounded px-1 py-0.5 transition-colors", clicked.has(i) ? "bg-rose-100 font-bold text-rose-700 underline decoration-2 decoration-rose-500" : "hover:bg-slate-100 text-slate-800"),
 				children: w.text
 			}, `${w.text}-${i}`))
 		});
 	}
-	if (q.type === "wfd") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
-		className: "min-h-28 w-full rounded-md border border-line-strong bg-paper-2 p-3 text-base outline-none focus:ring-2 focus:ring-steel/50",
-		value: textOf(answer),
-		disabled,
-		onChange: (e) => onChange({
-			kind: "text",
-			value: e.target.value
-		}),
-		placeholder: "Type the sentence you hear."
-	});
 	return null;
 }
 function textOf(a) {
@@ -572,27 +634,27 @@ function listOf(a, len) {
 }
 function Passage({ text }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "rounded-lg bg-paper-2 px-5 py-4 shadow-[var(--shadow-border)]",
+		className: "rounded-xl border border-slate-200 bg-slate-50/60 p-5 shadow-xs",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-			className: "font-display text-lg leading-relaxed text-fg",
+			className: "text-base leading-relaxed text-slate-800 sm:text-lg font-medium",
 			children: text
 		})
 	});
 }
 function PromptCard({ kicker, text, hint }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "rounded-lg bg-paper-2 px-5 py-4 shadow-[var(--shadow-border)]",
+		className: "rounded-xl border border-slate-200 bg-slate-50/60 p-5 shadow-xs",
 		children: [
 			kicker ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "mb-1 text-xs font-medium uppercase tracking-wider text-fg-subtle",
+				className: "mb-1.5 text-xs font-bold uppercase tracking-wider text-[#00B074]",
 				children: kicker
 			}) : null,
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "font-display text-lg leading-relaxed text-fg",
+				className: "text-base leading-relaxed text-slate-800 sm:text-lg font-medium",
 				children: text
 			}),
 			hint ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "mt-3 text-sm text-fg-muted",
+				className: "mt-3 text-xs text-slate-500",
 				children: hint
 			}) : null
 		]
@@ -600,31 +662,42 @@ function PromptCard({ kicker, text, hint }) {
 }
 function WriteBox({ passage, value, onChange, min, max, disabled, rows, placeholder }) {
 	const n = wordCount(value);
+	const ok = n >= min && n <= max;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "grid gap-4 lg:grid-cols-2",
+		className: "grid gap-5 lg:grid-cols-2",
 		children: [passage ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: "max-h-[50vh] overflow-y-auto rounded-lg bg-paper-2 px-5 py-4 shadow-[var(--shadow-border)] lg:max-h-none",
+			className: "max-h-[50vh] overflow-y-auto rounded-xl border border-slate-200 bg-slate-50/70 p-5 shadow-xs lg:max-h-none",
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "text-sm leading-relaxed text-fg",
+				className: "text-sm leading-relaxed text-slate-700",
 				children: passage
 			})
-		}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "hidden lg:block" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
-			rows,
-			disabled,
-			value,
-			placeholder,
-			onChange: (e) => onChange(e.target.value),
-			className: "w-full rounded-lg border border-line-strong bg-paper-2 p-3 text-base leading-relaxed outline-none focus:ring-2 focus:ring-steel/50"
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-			className: cn("mt-2 text-xs tabular-nums", n >= min && n <= max ? "text-ok" : "text-fg-muted"),
-			children: [
-				n,
-				" words · target ",
-				min,
-				"–",
-				max
-			]
-		})] })]
+		}) : null, /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: cn("space-y-2", !passage && "lg:col-span-2"),
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-center justify-between text-xs",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "font-semibold text-slate-600",
+					children: "Your Response:"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+					className: cn("rounded-full px-2.5 py-0.5 font-bold tabular-nums", ok ? "bg-[#E6F7F1] text-[#00B074]" : n > max ? "bg-rose-100 text-rose-600" : "bg-slate-100 text-slate-500"),
+					children: [
+						n,
+						" words · Target: ",
+						min,
+						"–",
+						max,
+						" words"
+					]
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+				rows,
+				disabled,
+				value,
+				placeholder,
+				onChange: (e) => onChange(e.target.value),
+				className: "w-full rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-800 leading-relaxed outline-none focus:border-[#00B074] focus:ring-2 focus:ring-[#00B074]/20 shadow-xs"
+			})]
+		})]
 	});
 }
 function DragBlanks({ segments, bank, values, onChange, disabled }) {
@@ -642,34 +715,32 @@ function DragBlanks({ segments, bank, values, onChange, disabled }) {
 	};
 	const empty = (0, import_react.useMemo)(() => values.findIndex((v) => !v), [values]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "space-y-5",
-		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "text-base leading-relaxed text-fg",
-				children: segments.map((seg, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [seg, i < values.length ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-					type: "button",
-					disabled,
-					onClick: () => clear(i),
-					className: cn("mx-1 inline-flex h-8 min-w-24 items-center justify-center rounded-sm border px-2 text-sm", values[i] ? "border-navy bg-navy text-on-ink" : "border-dashed border-line-strong bg-paper-2 text-fg-subtle"),
-					children: values[i] || "gap"
-				}) : null] }, i))
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "space-y-6",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "rounded-xl border border-slate-200 bg-white p-5 leading-loose text-slate-800 sm:text-base",
+			children: segments.map((seg, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [seg, i < values.length ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+				type: "button",
+				disabled,
+				onClick: () => clear(i),
+				className: cn("mx-1 inline-flex h-8 min-w-24 items-center justify-center rounded-lg border px-3 text-xs font-bold transition-all", values[i] ? "border-[#00B074] bg-[#00B074] text-white shadow-xs" : "border-dashed border-slate-300 bg-slate-50 text-slate-400 hover:border-[#00B074]"),
+				children: values[i] || "[ Blank ]"
+			}) : null] }, i))
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "text-xs font-bold uppercase tracking-wider text-slate-500",
+				children: "Word Bank (Tap to fill gap):"
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "flex flex-wrap gap-2",
-				children: remaining.map((w) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+				children: remaining.map((w) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "button",
-					variant: "paper",
-					size: "sm",
 					disabled: disabled || empty < 0,
 					onClick: () => empty >= 0 && place(w, empty),
+					className: "rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-xs hover:border-[#00B074] hover:text-[#00B074] active:scale-95 disabled:opacity-40",
 					children: w
 				}, w))
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "text-xs text-fg-subtle",
-				children: "Tap a word to fill the next empty gap. Tap a filled gap to return the word."
-			})
-		]
+			})]
+		})]
 	});
 }
 var createSsrRpc = (functionId) => {
@@ -874,6 +945,8 @@ function ExamPlayer({ question, index, total, allowReplay, onSubmit }) {
 	const [status, setStatus] = (0, import_react.useState)("Starting");
 	const [busy, setBusy] = (0, import_react.useState)(false);
 	const [audioDone, setAudioDone] = (0, import_react.useState)(!needsAudio(q));
+	const [examMode, setExamMode] = (0, import_react.useState)(false);
+	const [playbackSpeed, setPlaybackSpeed] = (0, import_react.useState)(1);
 	const recRef = (0, import_react.useRef)(null);
 	const phaseRef = (0, import_react.useRef)(phase);
 	const answerRef = (0, import_react.useRef)(answer);
@@ -892,7 +965,7 @@ function ExamPlayer({ question, index, total, allowReplay, onSubmit }) {
 			setStatus("Answer the question");
 			return;
 		}
-		setStatus("Starting microphone");
+		setStatus("Starting microphone...");
 		try {
 			await playBeep();
 			recRef.current = await startRecording();
@@ -902,7 +975,7 @@ function ExamPlayer({ question, index, total, allowReplay, onSubmit }) {
 			setStatus("Recording");
 		} catch {
 			setPhase("answer");
-			setStatus("Microphone blocked — type a transcript instead");
+			setStatus("Microphone blocked — type transcript below");
 			setTotalSlot(q.recordSeconds || 40);
 			setRemaining(q.recordSeconds || 40);
 		}
@@ -916,7 +989,7 @@ function ExamPlayer({ question, index, total, allowReplay, onSubmit }) {
 		setPhase("prep");
 		setTotalSlot(t);
 		setRemaining(t);
-		setStatus("Preparation time");
+		setStatus(`Preparation time: ${t}s`);
 	}, [q.prepSeconds, beginRecord]);
 	const beginAnswer = (0, import_react.useCallback)(() => {
 		setPhase("answer");
@@ -929,12 +1002,12 @@ function ExamPlayer({ question, index, total, allowReplay, onSubmit }) {
 		const words = q.audioTurns?.reduce((n, t) => n + t.text.split(/\s+/).length, 0) ?? q.audioText?.split(/\s+/).length ?? 20;
 		const secs = Math.max(10, Math.round(words / 2.2));
 		setPhase("audio");
-		setStatus("Playing");
+		setStatus("Audio playing...");
 		setTotalSlot(secs);
 		setRemaining(secs);
 		try {
 			if (q.audioTurns?.length) for (const turn of q.audioTurns) {
-				setStatus(`${turn.speaker} speaking`);
+				setStatus(`${turn.speaker} speaking...`);
 				await playPrompt(turn.text, turn.voice);
 			}
 			else if (q.audioText) await playPrompt(q.audioText, q.audioVoice ?? "eve");
@@ -1014,7 +1087,7 @@ function ExamPlayer({ question, index, total, allowReplay, onSubmit }) {
 	}, [phase, q.id]);
 	const replay = async () => {
 		if (!allowReplay || !needsAudio(q)) return;
-		setStatus("Replaying");
+		setStatus("Replaying audio...");
 		try {
 			if (q.audioTurns?.length) for (const turn of q.audioTurns) await playPrompt(turn.text, turn.voice);
 			else if (q.audioText) await playPrompt(q.audioText, q.audioVoice ?? "eve");
@@ -1024,28 +1097,100 @@ function ExamPlayer({ question, index, total, allowReplay, onSubmit }) {
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ExamShell, {
 		typeName: meta.name,
-		itemLabel: `Item ${index + 1} of ${total}`,
+		itemLabel: `${meta.shortName} #${index + 1} / ${total}`,
 		status,
 		remaining,
 		total: totalSlot,
 		onNext: () => void finish(),
-		nextLabel: busy ? "Scoring…" : "Next",
+		nextLabel: busy ? "Scoring with AI…" : "Submit & Score",
 		nextDisabled: busy || phase === "audio" && !audioDone,
+		skill: q.skill,
+		typeId: q.type,
+		examMode,
+		onToggleExamMode: () => setExamMode((v) => !v),
 		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-2",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "rounded bg-[#E6F7F1] px-2 py-0.5 text-xs font-bold text-[#00B074]",
+							children: [
+								meta.shortName,
+								" #",
+								index + 1
+							]
+						}),
+						isPredicted(q.id) ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
+							variant: "hot",
+							children: "🔥 High Frequency Prediction"
+						}) : null,
+						meta.newIn2026 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
+							variant: "new",
+							children: "🆕 August 2026"
+						}) : null
+					]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+					className: "text-xs font-medium text-slate-400",
+					children: ["Scoring: ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "font-semibold text-slate-700",
+						children: meta.scoring
+					})]
+				})]
+			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "mb-5 max-w-3xl text-sm leading-relaxed text-fg-muted",
+				className: "mb-5 max-w-3xl text-sm leading-relaxed text-slate-700 font-medium",
 				children: q.instruction
 			}),
 			phase === "record" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "mb-4 flex items-center gap-2 text-sm font-medium text-record",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-					className: "size-2.5 rounded-full bg-record",
-					style: { animation: "pulse-record 1s ease-in-out infinite" }
-				}), "Recording — speak now"]
+				className: "mb-5 rounded-xl border border-rose-200 bg-rose-50/60 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 animate-in fade-in",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex size-3.5 rounded-full bg-rose-600 animate-ping" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-sm font-bold text-rose-700",
+						children: "Microphone Recording Active"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-rose-500",
+						children: "Speak naturally at 140–160 words/min without long pauses"
+					})] })]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-1.5 h-6",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-1 bg-rose-500 rounded-full animate-[sound-wave-1_0.6s_ease-in-out_infinite]" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-1 bg-rose-500 rounded-full animate-[sound-wave-2_0.8s_ease-in-out_infinite]" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-1 bg-rose-500 rounded-full animate-[sound-wave-3_0.5s_ease-in-out_infinite]" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-1 bg-rose-500 rounded-full animate-[sound-wave-1_0.7s_ease-in-out_infinite]" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-1 bg-rose-500 rounded-full animate-[sound-wave-2_0.6s_ease-in-out_infinite]" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-1 bg-rose-500 rounded-full animate-[sound-wave-3_0.9s_ease-in-out_infinite]" })
+					]
+				})]
 			}) : null,
-			phase === "prep" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "mb-4 text-sm font-medium text-navy",
-				children: "Preparation. Recording starts automatically."
+			phase === "prep" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "mb-5 rounded-xl border border-[#00B074]/30 bg-[#E6F7F1] p-4 flex items-center justify-between gap-3 animate-in fade-in",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-2.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "flex size-7 items-center justify-center rounded-full bg-[#00B074] text-white font-bold text-xs",
+						children: remaining
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+						className: "text-sm font-bold text-[#00B074]",
+						children: [
+							"Preparation Time: ",
+							remaining,
+							"s remaining"
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-slate-500",
+						children: "Read through the prompt and organize your thoughts."
+					})] })]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+					size: "xs",
+					variant: "default",
+					onClick: () => void beginRecord(),
+					className: "bg-[#00B074] hover:bg-[#009B66]",
+					children: "Start Now"
+				})]
 			}) : null,
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TaskBody, {
 				question: q,
@@ -1053,32 +1198,44 @@ function ExamPlayer({ question, index, total, allowReplay, onSubmit }) {
 				onChange: setAnswer,
 				disabled: busy || phase === "audio" || phase === "prep"
 			}),
-			needsMic(q) && phase === "answer" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
-				className: "mt-4 min-h-24 w-full rounded-md border border-line-strong bg-paper-2 p-3 text-sm",
-				placeholder: "Microphone blocked? Type what you would say.",
-				value: answer.kind === "text" ? answer.value : "",
-				onChange: (e) => setAnswer({
-					kind: "text",
-					value: e.target.value
-				})
+			needsMic(q) && phase === "answer" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "mt-4 space-y-1.5",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+					className: "text-xs font-semibold text-slate-500",
+					children: "Microphone fallback transcript:"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+					className: "min-h-24 w-full rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800 outline-none focus:border-[#00B074] focus:bg-white",
+					placeholder: "Type what you would say to test AI scoring...",
+					value: answer.kind === "text" ? answer.value : "",
+					onChange: (e) => setAnswer({
+						kind: "text",
+						value: e.target.value
+					})
+				})]
 			}) : null,
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "mt-6 flex flex-wrap gap-2",
-				children: [allowReplay && needsAudio(q) && audioDone ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-					type: "button",
-					variant: "outline",
-					onClick: () => void replay(),
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "size-4" }), "Replay audio"]
-				}) : null, needsMic(q) && phase !== "record" && phase !== "audio" && phase !== "prep" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-					type: "button",
-					variant: "record",
-					onClick: () => void beginRecord(),
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mic, { className: "size-4" }), "Record"]
-				}) : null]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-				className: "mt-8 text-xs text-fg-subtle",
-				children: ["August 2026 Academic format · ", meta.scoring]
+				className: "mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap items-center gap-2",
+					children: [allowReplay && needsAudio(q) && audioDone ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+						type: "button",
+						variant: "outline",
+						size: "sm",
+						onClick: () => void replay(),
+						className: "border-slate-200 text-slate-700 hover:border-[#00B074] hover:text-[#00B074]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "size-4 mr-1 text-[#00B074]" }), "Replay Audio"]
+					}) : null, needsMic(q) && phase !== "record" && phase !== "audio" && phase !== "prep" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+						type: "button",
+						variant: "record",
+						size: "sm",
+						onClick: () => void beginRecord(),
+						className: "bg-rose-600 hover:bg-rose-700 text-white",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mic, { className: "size-4 mr-1" }), "Re-Record"]
+					}) : null]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-xs text-slate-400",
+					children: "Pearson Official Academic Simulation · AI Marking Engine v4.8"
+				})]
 			})
 		]
 	});
@@ -1252,4 +1409,4 @@ async function gradeSubmission(q, payload) {
 	};
 }
 //#endregion
-export { gradeSubmission as n, ExamPlayer as t };
+export { gradeSubmission as n, playPrompt as r, ExamPlayer as t };

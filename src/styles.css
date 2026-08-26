@@ -1,38 +1,49 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #333333;
-  --color-ink-2: #3d3d3d;
-  --color-ink-3: #4a4a4a;
+  --color-ink: #1e293b;
+  --color-ink-2: #0f172a;
+  --color-ink-3: #334155;
   --color-paper: #ffffff;
-  --color-paper-2: #f7f8fa;
-  --color-paper-3: #eef1f4;
-  --color-steel: #8a9199;
-  --color-steel-2: #6b7380;
-  --color-navy: #1fc8c9;
-  --color-navy-2: #14b5b6;
-  --color-primary: #1fc8c9;
-  --color-primary-2: #14b5b6;
+  --color-paper-2: #f8fafc;
+  --color-paper-3: #f1f5f9;
+  --color-paper-canvas: #f4f6f9;
+  --color-steel: #64748b;
+  --color-steel-2: #475569;
+  
+  /* ApeUni Jade Green brand colors */
+  --color-navy: #00b074;
+  --color-navy-2: #009b66;
+  --color-primary: #00b074;
+  --color-primary-2: #009663;
+  --color-primary-3: #008053;
   --color-primary-fg: #ffffff;
-  --color-hero: #e8f7f8;
-  --color-exam: #5d6d7e;
-  --color-exam-2: #4e5d6c;
-  --color-fg: #333333;
-  --color-fg-muted: #666666;
-  --color-fg-subtle: #999999;
+  --color-primary-light: #e6f7f1;
+  --color-primary-subtle: #f0fbf7;
+  
+  --color-hero: #e8f8f2;
+  --color-exam: #2d3748;
+  --color-exam-2: #1a202c;
+  --color-fg: #1e293b;
+  --color-fg-muted: #64748b;
+  --color-fg-subtle: #94a3b8;
   --color-on-ink: #ffffff;
-  --color-on-ink-muted: #d7dde3;
-  --color-line: #eceef1;
-  --color-line-strong: #dde1e6;
-  --color-line-ink: #eceef1;
-  --color-gold: #ffc107;
-  --color-record: #e74c3c;
-  --color-ok: #22a06b;
-  --color-warn: #ff9800;
-  --color-ai: #ff7a3d;
+  --color-on-ink-muted: #e2e8f0;
+  --color-line: #e2e8f0;
+  --color-line-strong: #cbd5e1;
+  --color-line-ink: #334155;
+  
+  /* ApeUni Accents */
+  --color-gold: #ff9800;
+  --color-record: #ef4444;
+  --color-ok: #00b074;
+  --color-warn: #ff7a00;
+  --color-ai: #ff7a00;
+  --color-blue: #3b82f6;
+  --color-purple: #8b5cf6;
 
-  --font-sans: "Source Sans 3", "Segoe UI", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
-  --font-display: "Source Sans 3", "Segoe UI", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --radius-xs: 4px;
@@ -40,17 +51,26 @@
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-xl: 16px;
+  --radius-2xl: 20px;
 
   --shadow-border:
-    0 1px 2px rgba(51, 51, 51, 0.04),
-    0 0 0 1px rgba(51, 51, 51, 0.06);
-  --shadow-card: 0 4px 16px rgba(51, 51, 51, 0.06);
+    0 1px 3px rgba(15, 23, 42, 0.04),
+    0 0 0 1px rgba(226, 232, 240, 0.8);
+  --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-hover: 0 10px 25px -3px rgba(0, 176, 116, 0.12), 0 4px 10px -2px rgba(0, 176, 116, 0.08);
 }
 
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    background-color: #f4f6f9;
+  }
+
+  body {
+    color: var(--color-fg);
+    background-color: #f4f6f9;
+    font-family: var(--font-sans);
   }
 
   button:not(:disabled),
@@ -68,7 +88,7 @@
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: color-mix(in oklab, var(--color-steel) 50%, transparent) transparent;
+    scrollbar-color: color-mix(in oklab, var(--color-steel) 40%, transparent) transparent;
   }
 }
 
@@ -86,8 +106,8 @@
 }
 
 @keyframes pulse-record {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.92); }
 }
 
 @keyframes meter {
@@ -95,24 +115,39 @@
   to { transform: scaleX(0); }
 }
 
+@keyframes sound-wave-1 {
+  0%, 100% { height: 6px; }
+  50% { height: 24px; }
+}
+
+@keyframes sound-wave-2 {
+  0%, 100% { height: 18px; }
+  50% { height: 8px; }
+}
+
+@keyframes sound-wave-3 {
+  0%, 100% { height: 10px; }
+  50% { height: 28px; }
+}
+
 .stagger-in > * {
-  animation: fade-up 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fade-up 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .stagger-in > *:nth-child(1) { animation-delay: 0ms; }
-.stagger-in > *:nth-child(2) { animation-delay: 40ms; }
-.stagger-in > *:nth-child(3) { animation-delay: 80ms; }
-.stagger-in > *:nth-child(4) { animation-delay: 120ms; }
-.stagger-in > *:nth-child(5) { animation-delay: 160ms; }
-.stagger-in > *:nth-child(6) { animation-delay: 200ms; }
-.stagger-in > *:nth-child(7) { animation-delay: 240ms; }
-.stagger-in > *:nth-child(8) { animation-delay: 280ms; }
+.stagger-in > *:nth-child(2) { animation-delay: 30ms; }
+.stagger-in > *:nth-child(3) { animation-delay: 60ms; }
+.stagger-in > *:nth-child(4) { animation-delay: 90ms; }
+.stagger-in > *:nth-child(5) { animation-delay: 120ms; }
+.stagger-in > *:nth-child(6) { animation-delay: 150ms; }
+.stagger-in > *:nth-child(7) { animation-delay: 180ms; }
+.stagger-in > *:nth-child(8) { animation-delay: 210ms; }
 
 .exam-progress {
   transform-origin: left center;
 }
 
 .hero-wash {
-  background: linear-gradient(135deg, var(--color-hero) 0%, var(--color-paper) 58%);
+  background: linear-gradient(135deg, #e8f8f2 0%, #f0fbf7 45%, #ffffff 85%);
 }
 
 .section-watermark {
@@ -120,6 +155,6 @@
   font-weight: 800;
   letter-spacing: 0.08em;
   line-height: 0.85;
-  color: color-mix(in oklab, var(--color-primary) 22%, white);
+  color: color-mix(in oklab, var(--color-primary) 12%, white);
   user-select: none;
 }

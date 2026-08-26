@@ -41,7 +41,7 @@ export function questionPreview(q: Question): string {
     case "hiw":
       return q.words.map((w) => w.text).join(" ");
     default:
-      return q.title;
+      return (q as { title?: string }).title ?? "PTE Question";
   }
 }
 
