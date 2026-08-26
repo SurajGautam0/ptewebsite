@@ -3003,7 +3003,7 @@ function AppShell({ children, footer = true }) {
 	});
 }
 //#endregion
-//#region node_modules/.nitro/vite/services/ssr/assets/router-BHjHNtZ6.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-ClAucyc6.js
 var __defProp = Object.defineProperty;
 var __exportAll = (all, no_symbols) => {
 	let target = {};
@@ -3282,7 +3282,7 @@ function PreviewHostBridge() {
 }
 var styles_default = "/assets/styles-CH7IZq9m.css";
 var APP_NAME = "Practice PTE with AI Scorings — Meridian";
-var Route$6 = createRootRoute({
+var Route$7 = createRootRoute({
 	head: () => ({
 		meta: [
 			{ charSet: "utf-8" },
@@ -3347,10 +3347,10 @@ var Route$6 = createRootRoute({
 		})]
 	})
 });
-var $$splitComponentImporter$4 = () => import("./routes-rTzDz-aW.mjs");
-var Route$5 = createFileRoute("/")({ component: lazyRouteComponent($$splitComponentImporter$4, "component") });
-var $$splitComponentImporter$3 = () => import("./mock-CqsIC2TZ.mjs");
-var Route$4 = createFileRoute("/mock")({ component: lazyRouteComponent($$splitComponentImporter$3, "component") });
+var $$splitComponentImporter$5 = () => import("./routes-DblN6Ajr.mjs");
+var Route$6 = createFileRoute("/")({ component: lazyRouteComponent($$splitComponentImporter$5, "component") });
+var $$splitComponentImporter$4 = () => import("./mock-Cw85Ld2N.mjs");
+var Route$5 = createFileRoute("/mock")({ component: lazyRouteComponent($$splitComponentImporter$4, "component") });
 function Progress({ value, className, barClassName }) {
 	const v = Math.max(0, Math.min(100, value));
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -3662,7 +3662,7 @@ function overallFromSkills(skills) {
 	if (!vals.length) return 0;
 	return Math.round(vals.reduce((s, n) => s + n, 0) / vals.length);
 }
-var Route$3 = createFileRoute("/scores")({ component: ScoresPage });
+var Route$4 = createFileRoute("/scores")({ component: ScoresPage });
 function ScoresPage() {
 	const attempts = usePteStore((s) => s.attempts);
 	const mocks = usePteStore((s) => s.mocks);
@@ -4048,10 +4048,12 @@ function ScoresPage() {
 		]
 	}) });
 }
-var $$splitComponentImporter$2 = () => import("./play._qid-7dRM5UcJ.mjs");
-var Route$2 = createFileRoute("/play/$qid")({ component: lazyRouteComponent($$splitComponentImporter$2, "component") });
-var $$splitComponentImporter$1 = () => import("./practice._skill-nZ5LN380.mjs");
-var Route$1 = createFileRoute("/practice/$skill")({
+var $$splitComponentImporter$3 = () => import("./play._qid-DzRQB6-x.mjs");
+var Route$3 = createFileRoute("/play/$qid")({ component: lazyRouteComponent($$splitComponentImporter$3, "component") });
+var $$splitComponentImporter$2 = () => import("./practice._skill-4q4xoHNq.mjs");
+var Route$2 = createFileRoute("/practice/$skill")({ component: lazyRouteComponent($$splitComponentImporter$2, "component") });
+var $$splitComponentImporter$1 = () => import("./practice._skill.index-C8E6eZVz.mjs");
+var Route$1 = createFileRoute("/practice/$skill/")({
 	beforeLoad: ({ params }) => {
 		const skill = params.skill;
 		if (!SKILLS.some((s) => s.id === skill)) throw redirect({ to: "/" });
@@ -4065,7 +4067,7 @@ var Route$1 = createFileRoute("/practice/$skill")({
 	},
 	component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-var $$splitComponentImporter = () => import("./practice._skill._type-DSRGBUdd.mjs");
+var $$splitComponentImporter = () => import("./practice._skill._type-DdwBsc7y.mjs");
 var Route = createFileRoute("/practice/$skill/$type")({
 	beforeLoad: ({ params }) => {
 		const skill = params.skill;
@@ -4074,36 +4076,44 @@ var Route = createFileRoute("/practice/$skill/$type")({
 	},
 	component: lazyRouteComponent($$splitComponentImporter, "component")
 });
-var IndexRoute = Route$5.update({
+var IndexRoute = Route$6.update({
 	id: "/",
 	path: "/",
-	getParentRoute: () => Route$6
+	getParentRoute: () => Route$7
 });
-var MockRoute = Route$4.update({
+var MockRoute = Route$5.update({
 	id: "/mock",
 	path: "/mock",
-	getParentRoute: () => Route$6
+	getParentRoute: () => Route$7
 });
-var ScoresRoute = Route$3.update({
+var ScoresRoute = Route$4.update({
 	id: "/scores",
 	path: "/scores",
-	getParentRoute: () => Route$6
+	getParentRoute: () => Route$7
 });
-var PlayQidRoute = Route$2.update({
+var PlayQidRoute = Route$3.update({
 	id: "/play/$qid",
 	path: "/play/$qid",
-	getParentRoute: () => Route$6
+	getParentRoute: () => Route$7
 });
-var PracticeSkillRoute = Route$1.update({
+var PracticeSkillRoute = Route$2.update({
 	id: "/practice/$skill",
 	path: "/practice/$skill",
-	getParentRoute: () => Route$6
+	getParentRoute: () => Route$7
 });
-var PracticeSkillRouteChildren = { PracticeSkillTypeRoute: Route.update({
-	id: "/$type",
-	path: "/$type",
+var PracticeSkillIndexRoute = Route$1.update({
+	id: "/",
+	path: "/",
 	getParentRoute: () => PracticeSkillRoute
-}) };
+});
+var PracticeSkillRouteChildren = {
+	PracticeSkillTypeRoute: Route.update({
+		id: "/$type",
+		path: "/$type",
+		getParentRoute: () => PracticeSkillRoute
+	}),
+	PracticeSkillIndexRoute
+};
 var rootRouteChildren = {
 	IndexRoute,
 	MockRoute,
@@ -4111,7 +4121,7 @@ var rootRouteChildren = {
 	PlayQidRoute,
 	PracticeSkillRoute: PracticeSkillRoute._addFileChildren(PracticeSkillRouteChildren)
 };
-var routeTree = Route$6._addFileChildren(rootRouteChildren)._addFileTypes();
+var routeTree = Route$7._addFileChildren(rootRouteChildren)._addFileTypes();
 var router_exports = /* @__PURE__ */ __exportAll({ getRouter: () => getRouter });
 function getRouter() {
 	return createRouter({
@@ -4120,4 +4130,4 @@ function getRouter() {
 	});
 }
 //#endregion
-export { uid as A, clamp as C, questionsOfType as D, nextInType as E, wordCount as M, typeHasAiScore as O, buildMockQueue as S, formatClock as T, SkillTypeList as _, overallFromSkills as a, attemptsForType as b, scoreWritingLocal as c, AppShell as d, Badge as f, SKILLS as g, QUESTION_BY_ID as h, aggregateSkills as i, usePteStore as j, typesForSkill as k, Progress as l, DEFAULT_TYPE as m, Route as n, scoreObjective as o, Button as p, Route$2 as r, scoreSpeakingLocal as s, router_exports as t, ALL_QUESTIONS as u, TYPE_BY_ID as v, cn as w, averageForSkill as x, attemptsForQuestion as y };
+export { uid as A, clamp as C, questionsOfType as D, nextInType as E, wordCount as M, typeHasAiScore as O, buildMockQueue as S, formatClock as T, SkillTypeList as _, overallFromSkills as a, attemptsForType as b, scoreWritingLocal as c, AppShell as d, Badge as f, SKILLS as g, QUESTION_BY_ID as h, aggregateSkills as i, usePteStore as j, typesForSkill as k, Progress as l, DEFAULT_TYPE as m, Route as n, scoreObjective as o, Button as p, Route$3 as r, scoreSpeakingLocal as s, router_exports as t, ALL_QUESTIONS as u, TYPE_BY_ID as v, cn as w, averageForSkill as x, attemptsForQuestion as y };

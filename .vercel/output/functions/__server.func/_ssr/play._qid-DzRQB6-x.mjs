@@ -2,9 +2,9 @@ import { i as __toESM } from "../_runtime.mjs";
 import { n as require_react } from "../_libs/@radix-ui/react-compose-refs+[...].mjs";
 import { _ as Link, b as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { D as ChevronRight, M as BookMarked, N as Award, O as ChevronLeft, b as FileText, f as RotateCcw, g as MessageSquare, p as Play, r as Volume2, s as ThumbsUp, u as Sparkles, x as Crown } from "../_libs/lucide-react.mjs";
-import { A as uid, D as questionsOfType, E as nextInType, d as AppShell, h as QUESTION_BY_ID, j as usePteStore, l as Progress, p as Button, r as Route$2, v as TYPE_BY_ID, w as cn } from "./router-BHjHNtZ6.mjs";
-import { n as gradeSubmission, r as playPrompt, t as ExamPlayer } from "./grade-D6czB0wc.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/play._qid-7dRM5UcJ.js
+import { A as uid, D as questionsOfType, E as nextInType, d as AppShell, h as QUESTION_BY_ID, j as usePteStore, l as Progress, p as Button, r as Route$3, v as TYPE_BY_ID, w as cn } from "./router-ClAucyc6.mjs";
+import { n as gradeSubmission, r as playPrompt, t as ExamPlayer } from "./grade-CbIOV6gr.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/play._qid-DzRQB6-x.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function ScorePanel({ result, onRetry, nextHref, nextLabel = "Next Question", questionTitle, questionType }) {
@@ -428,7 +428,7 @@ function ScorePanel({ result, onRetry, nextHref, nextLabel = "Next Question", qu
 	});
 }
 function PlayQuestion() {
-	const { qid } = Route$2.useParams();
+	const { qid } = Route$3.useParams();
 	const question = QUESTION_BY_ID[qid];
 	const logAttempt = usePteStore((s) => s.logAttempt);
 	const [result, setResult] = (0, import_react.useState)(null);

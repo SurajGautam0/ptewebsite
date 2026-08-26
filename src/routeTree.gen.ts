@@ -14,6 +14,7 @@ import { Route as MockRouteImport } from './routes/mock'
 import { Route as ScoresRouteImport } from './routes/scores'
 import { Route as PlayQidRouteImport } from './routes/play.$qid'
 import { Route as PracticeSkillRouteImport } from './routes/practice.$skill'
+import { Route as PracticeSkillIndexRouteImport } from './routes/practice.$skill.index'
 import { Route as PracticeSkillTypeRouteImport } from './routes/practice.$skill.$type'
 
 const IndexRoute = IndexRouteImport.update({
@@ -41,6 +42,11 @@ const PracticeSkillRoute = PracticeSkillRouteImport.update({
   path: '/practice/$skill',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PracticeSkillIndexRoute = PracticeSkillIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PracticeSkillRoute,
+} as any)
 const PracticeSkillTypeRoute = PracticeSkillTypeRouteImport.update({
   id: '/$type',
   path: '/$type',
@@ -54,14 +60,15 @@ export interface FileRoutesByFullPath {
   '/play/$qid': typeof PlayQidRoute
   '/practice/$skill': typeof PracticeSkillRouteWithChildren
   '/practice/$skill/$type': typeof PracticeSkillTypeRoute
+  '/practice/$skill/': typeof PracticeSkillIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/mock': typeof MockRoute
   '/scores': typeof ScoresRoute
   '/play/$qid': typeof PlayQidRoute
-  '/practice/$skill': typeof PracticeSkillRouteWithChildren
   '/practice/$skill/$type': typeof PracticeSkillTypeRoute
+  '/practice/$skill': typeof PracticeSkillIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -71,6 +78,7 @@ export interface FileRoutesById {
   '/play/$qid': typeof PlayQidRoute
   '/practice/$skill': typeof PracticeSkillRouteWithChildren
   '/practice/$skill/$type': typeof PracticeSkillTypeRoute
+  '/practice/$skill/': typeof PracticeSkillIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -81,14 +89,15 @@ export interface FileRouteTypes {
     | '/play/$qid'
     | '/practice/$skill'
     | '/practice/$skill/$type'
+    | '/practice/$skill/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/mock'
     | '/scores'
     | '/play/$qid'
-    | '/practice/$skill'
     | '/practice/$skill/$type'
+    | '/practice/$skill'
   id:
     | '__root__'
     | '/'
@@ -97,6 +106,7 @@ export interface FileRouteTypes {
     | '/play/$qid'
     | '/practice/$skill'
     | '/practice/$skill/$type'
+    | '/practice/$skill/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -144,6 +154,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PracticeSkillRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/practice/$skill/': {
+      id: '/practice/$skill/'
+      path: '/'
+      fullPath: '/practice/$skill/'
+      preLoaderRoute: typeof PracticeSkillIndexRouteImport
+      parentRoute: typeof PracticeSkillRoute
+    }
     '/practice/$skill/$type': {
       id: '/practice/$skill/$type'
       path: '/$type'
@@ -156,10 +173,12 @@ declare module '@tanstack/react-router' {
 
 interface PracticeSkillRouteChildren {
   PracticeSkillTypeRoute: typeof PracticeSkillTypeRoute
+  PracticeSkillIndexRoute: typeof PracticeSkillIndexRoute
 }
 
 const PracticeSkillRouteChildren: PracticeSkillRouteChildren = {
   PracticeSkillTypeRoute: PracticeSkillTypeRoute,
+  PracticeSkillIndexRoute: PracticeSkillIndexRoute,
 }
 
 const PracticeSkillRouteWithChildren = PracticeSkillRoute._addFileChildren(

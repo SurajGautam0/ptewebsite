@@ -2,9 +2,9 @@ import { i as __toESM } from "../_runtime.mjs";
 import { n as require_react } from "../_libs/@radix-ui/react-compose-refs+[...].mjs";
 import { _ as Link, b as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { S as Clock, T as CircleCheck, d as Search, h as Mic, j as BookOpen, l as Star, m as PenLine, p as Play, u as Sparkles, v as Headphones, w as CircleHelp } from "../_libs/lucide-react.mjs";
-import { D as questionsOfType, _ as SkillTypeList, b as attemptsForType, d as AppShell, f as Badge, g as SKILLS, j as usePteStore, m as DEFAULT_TYPE, n as Route, p as Button, v as TYPE_BY_ID, w as cn, y as attemptsForQuestion } from "./router-BHjHNtZ6.mjs";
+import { D as questionsOfType, _ as SkillTypeList, b as attemptsForType, d as AppShell, f as Badge, g as SKILLS, j as usePteStore, m as DEFAULT_TYPE, n as Route, p as Button, v as TYPE_BY_ID, w as cn, y as attemptsForQuestion } from "./router-ClAucyc6.mjs";
 import { n as isPredicted, r as questionPreview, t as difficultyOf } from "./preview-D_eTqVdW.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/practice._skill._type-DSRGBUdd.js
+//#region node_modules/.nitro/vite/services/ssr/assets/practice._skill._type-DdwBsc7y.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var SKILL_ICONS = {
