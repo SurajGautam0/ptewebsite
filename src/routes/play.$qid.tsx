@@ -30,9 +30,9 @@ function PlayQuestion() {
     return (
       <AppShell>
         <main className="mx-auto max-w-lg px-4 py-20 text-center">
-          <h1 className="font-display text-3xl">Question not found</h1>
-          <Link to="/" className="mt-4 inline-block text-steel">
-            Back to dashboard
+          <h1 className="text-3xl font-bold">Question not found</h1>
+          <Link to="/" className="mt-4 inline-block text-primary">
+            Back to home
           </Link>
         </main>
       </AppShell>
@@ -64,7 +64,7 @@ function PlayQuestion() {
       <AppShell>
         <main className="mx-auto max-w-3xl px-4 py-10">
           <p className="text-xs uppercase tracking-wider text-fg-subtle">{TYPE_BY_ID[question.type].name}</p>
-          <h1 className="mt-1 font-display text-3xl">Score report</h1>
+          <h1 className="mt-1 text-3xl font-bold">Score report</h1>
           <div className="mt-6">
             <ScorePanel
               result={result}
@@ -72,8 +72,8 @@ function PlayQuestion() {
                 setResult(null);
                 setRun((n) => n + 1);
               }}
-              nextHref={next ? `/play/${next.id}` : `/practice/${question.skill}`}
-              nextLabel={next ? "Next question" : "Back to type list"}
+              nextHref={next ? `/play/${next.id}` : `/practice/${question.skill}/${question.type}`}
+              nextLabel={next ? "Next question" : "Back to question list"}
             />
           </div>
         </main>
@@ -85,7 +85,7 @@ function PlayQuestion() {
     return (
       <AppShell>
         <main className="mx-auto max-w-lg px-4 py-24 text-center">
-          <p className="font-display text-3xl">Marking your response</p>
+          <p className="text-3xl font-bold">Marking your response</p>
           <p className="mt-3 text-fg-muted">Comparing against the August 2026 scoring traits.</p>
         </main>
       </AppShell>

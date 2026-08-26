@@ -247,13 +247,15 @@ export function ExamPlayer({
   return (
     <ExamShell
       typeName={meta.name}
-      itemLabel={`Item ${index + 1} of ${total}`}
+      itemLabel={`${meta.shortName} #${index + 1} / ${total}`}
       status={status}
       remaining={remaining}
       total={totalSlot}
       onNext={() => void finish()}
       nextLabel={busy ? "Scoring…" : "Next"}
       nextDisabled={busy || (phase === "audio" && !audioDone)}
+      skill={q.skill}
+      typeId={q.type}
     >
       <p className="mb-5 max-w-3xl text-sm leading-relaxed text-fg-muted">{q.instruction}</p>
       {phase === "record" ? (

@@ -67,8 +67,8 @@ function MockTest() {
     return (
       <AppShell>
         <main className="mx-auto max-w-2xl px-4 py-14">
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-steel">Timed mock</p>
-          <h1 className="mt-2 font-display text-4xl tracking-tight">Academic mock test</h1>
+          <p className="text-xs font-semibold uppercase tracking-wide text-primary">Timed mock</p>
+          <h1 className="mt-2 text-4xl font-bold tracking-tight">Academic mock test</h1>
           <p className="mt-4 text-fg-muted leading-relaxed">
             {queue.length} items in official order: Speaking and Writing, then Reading, then Listening. Audio plays
             once unless you are in practice. You cannot go back. Scores appear only at the end, on the 10–90 scale.
@@ -95,7 +95,7 @@ function MockTest() {
     return (
       <AppShell>
         <main className="mx-auto max-w-lg px-4 py-24 text-center">
-          <p className="font-display text-3xl">Saving this item</p>
+          <p className="text-3xl font-bold">Saving this item</p>
           <p className="mt-3 text-fg-muted">The next question starts automatically.</p>
         </main>
       </AppShell>
@@ -109,12 +109,12 @@ function MockTest() {
       <AppShell>
         <main className="mx-auto max-w-3xl px-4 py-12">
           <p className="text-xs uppercase tracking-wider text-fg-subtle">Score report</p>
-          <h1 className="mt-1 font-display text-4xl">Mock complete</h1>
-          <p className="mt-6 font-display text-6xl tabular-nums tracking-tight">{overall || "—"}</p>
+          <h1 className="mt-1 text-4xl font-bold">Mock complete</h1>
+          <p className="mt-6 text-6xl font-bold tabular-nums tracking-tight">{overall || "—"}</p>
           <p className="text-fg-muted">Overall · PTE Academic 10–90</p>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
             {(Object.keys(skills) as Skill[]).map((k) => (
-              <li key={k} className="rounded-lg bg-paper-2 p-4 shadow-[var(--shadow-border)]">
+              <li key={k} className="rounded-md border border-line bg-paper p-4 shadow-[var(--shadow-border)]">
                 <div className="mb-2 flex justify-between capitalize">
                   <span className="font-medium">{k}</span>
                   <span className="tabular-nums">{skills[k] || "—"}</span>
@@ -123,7 +123,7 @@ function MockTest() {
               </li>
             ))}
           </ul>
-          <ol className="mt-8 divide-y divide-line rounded-lg bg-paper-2 shadow-[var(--shadow-border)]">
+          <ol className="mt-8 divide-y divide-line rounded-md border border-line bg-paper shadow-[var(--shadow-border)]">
             {attempts.map((a, i) => (
               <li key={a.id} className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
                 <span className="text-fg-muted">
@@ -135,7 +135,9 @@ function MockTest() {
           </ol>
           <div className="mt-8 flex gap-3">
             <Button asChild>
-              <Link to="/">Dashboard</Link>
+              <Link to="/practice/$skill/$type" params={{ skill: "speaking", type: "ra" }}>
+                Practice
+              </Link>
             </Button>
             <Button variant="outline" asChild>
               <Link to="/scores">All reports</Link>

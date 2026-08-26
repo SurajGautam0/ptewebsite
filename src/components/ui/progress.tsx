@@ -13,7 +13,7 @@ export function Progress({
   return (
     <div className={cn("h-1.5 w-full overflow-hidden rounded-full bg-paper-3", className)}>
       <div
-        className={cn("h-full rounded-full bg-navy transition-[width] duration-250 ease-out", barClassName)}
+        className={cn("h-full rounded-full bg-primary transition-[width] duration-250 ease-out", barClassName)}
         style={{ width: `${v}%` }}
       />
     </div>

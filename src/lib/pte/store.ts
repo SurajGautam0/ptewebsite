@@ -27,6 +27,10 @@ export function attemptsForType(attempts: Attempt[], type: QuestionTypeId) {
   return attempts.filter((a) => a.type === type && a.mode === "practice");
 }
 
+export function attemptsForQuestion(attempts: Attempt[], qid: string) {
+  return attempts.filter((a) => a.qid === qid);
+}
+
 export function averageForSkill(attempts: Attempt[], skill: Skill) {
   const xs = attempts.filter((a) => a.skills[skill] != null).map((a) => a.skills[skill] as number);
   if (!xs.length) return 0;

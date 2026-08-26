@@ -26,11 +26,11 @@ export function ScorePanel({
             ? "Modest"
             : "Limited";
   return (
-    <section className="rounded-xl bg-paper-2 p-5 shadow-[var(--shadow-border)] sm:p-6">
+    <section className="rounded-md border border-line bg-paper p-5 shadow-[var(--shadow-border)] sm:p-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-medium uppercase tracking-wider text-fg-subtle">Estimated PTE score</p>
-          <p className="font-display text-5xl font-medium tabular-nums tracking-tight text-fg">
+          <p className="text-xs font-semibold uppercase tracking-wide text-fg-subtle">AI Score</p>
+          <p className="text-5xl font-bold tabular-nums tracking-tight text-fg">
             {result.overall || "—"}
           </p>
           <p className="mt-1 text-sm text-fg-muted">{result.overall ? band : "Not scored"} · 10–90 scale</p>
@@ -98,7 +98,9 @@ export function ScorePanel({
           </Button>
         ) : null}
         <Button variant="ghost" asChild>
-          <Link to="/">Dashboard</Link>
+          <Link to="/practice/$skill/$type" params={{ skill: "speaking", type: "ra" }}>
+            Practice
+          </Link>
         </Button>
       </div>
     </section>

@@ -7,12 +7,12 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-navy/10 text-navy",
-        steel: "bg-steel/15 text-navy",
+        default: "bg-hero text-primary",
+        steel: "bg-paper-3 text-fg-muted",
         new: "bg-ok/12 text-ok",
         muted: "bg-paper-3 text-fg-muted",
-        ink: "bg-ink-3 text-on-ink-muted",
-        warn: "bg-warn/12 text-warn",
+        ink: "bg-paper-3 text-fg-muted",
+        warn: "bg-warn/15 text-warn",
       },
     },
     defaultVariants: { variant: "default" },

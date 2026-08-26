@@ -4,24 +4,24 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-[background-color,color,box-shadow,opacity,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel/60 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 active:not-disabled:scale-[0.96]",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap font-semibold transition-[background-color,color,box-shadow,opacity] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-navy text-on-ink hover:bg-navy-2",
+        default: "bg-primary text-primary-fg hover:bg-primary-2",
         ink: "bg-ink text-on-ink hover:bg-ink-2",
-        paper: "bg-paper-2 text-fg shadow-[var(--shadow-border)] hover:bg-paper",
-        outline: "border border-line-strong bg-transparent text-fg hover:bg-paper-3/40",
-        ghost: "text-fg-muted hover:bg-paper-3/50 hover:text-fg",
-        exam: "bg-navy-2 text-on-ink hover:bg-navy",
+        paper: "bg-paper text-fg shadow-[var(--shadow-border)] hover:bg-paper-2",
+        outline: "border border-line-strong bg-paper text-fg hover:bg-paper-2",
+        ghost: "text-fg-muted hover:bg-paper hover:text-fg",
+        exam: "bg-primary text-primary-fg hover:bg-primary-2",
         record: "bg-record text-on-ink hover:bg-record/90",
-        steel: "bg-steel text-ink hover:bg-steel-2",
+        steel: "bg-primary text-primary-fg hover:bg-primary-2",
       },
       size: {
-        default: "h-11 rounded-md px-4 text-sm",
-        sm: "h-9 rounded-sm px-3 text-sm",
-        lg: "h-12 rounded-lg px-5 text-base",
-        icon: "size-11 rounded-md",
+        default: "h-10 rounded-xs px-4 text-sm",
+        sm: "h-9 rounded-xs px-3.5 text-sm",
+        lg: "h-11 rounded-xs px-7 text-base",
+        icon: "size-10 rounded-xs",
       },
     },
     defaultVariants: {

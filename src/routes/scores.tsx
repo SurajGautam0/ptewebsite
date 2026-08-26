@@ -19,13 +19,13 @@ function ScoresPage() {
   return (
     <AppShell>
       <main className="mx-auto max-w-4xl px-4 py-10">
-        <h1 className="font-display text-4xl tracking-tight">Score report</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Score report</h1>
         <p className="mt-2 text-fg-muted">Stored on this device. Same 10–90 communicative skills as the official report.</p>
-        <p className="mt-8 font-display text-6xl tabular-nums">{overall || "—"}</p>
+        <p className="mt-8 text-6xl font-bold tabular-nums">{overall || "—"}</p>
         <p className="text-sm text-fg-muted">Overall estimate</p>
         <ul className="mt-8 grid gap-3 sm:grid-cols-2">
           {(Object.keys(skills) as Skill[]).map((k) => (
-            <li key={k} className="rounded-lg bg-paper-2 p-4 shadow-[var(--shadow-border)]">
+            <li key={k} className="rounded-md border border-line bg-paper p-4 shadow-[var(--shadow-border)]">
               <div className="mb-2 flex justify-between capitalize">
                 <span className="font-medium">{k}</span>
                 <span className="tabular-nums">{skills[k] || "—"}</span>
@@ -34,11 +34,11 @@ function ScoresPage() {
             </li>
           ))}
         </ul>
-        <h2 className="mt-12 font-display text-2xl">Mock tests</h2>
+        <h2 className="mt-12 text-2xl font-bold">Mock tests</h2>
         {mocks.length === 0 ? (
           <p className="mt-2 text-sm text-fg-muted">No mock tests yet.</p>
         ) : (
-          <ul className="mt-3 divide-y divide-line rounded-lg bg-paper-2 shadow-[var(--shadow-border)]">
+          <ul className="mt-3 divide-y divide-line rounded-md border border-line bg-paper shadow-[var(--shadow-border)]">
             {mocks.map((m) => (
               <li key={m.id} className="flex items-center justify-between px-4 py-3 text-sm">
                 <span className="text-fg-muted">{new Date(m.finishedAt).toLocaleString()}</span>
@@ -47,11 +47,11 @@ function ScoresPage() {
             ))}
           </ul>
         )}
-        <h2 className="mt-12 font-display text-2xl">Recent items</h2>
+        <h2 className="mt-12 text-2xl font-bold">Recent items</h2>
         {attempts.length === 0 ? (
           <p className="mt-2 text-sm text-fg-muted">Practice a question to fill this list.</p>
         ) : (
-          <ul className="mt-3 divide-y divide-line rounded-lg bg-paper-2 shadow-[var(--shadow-border)]">
+          <ul className="mt-3 divide-y divide-line rounded-md border border-line bg-paper shadow-[var(--shadow-border)]">
             {attempts.slice(0, 30).map((a) => (
               <li key={a.id} className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
                 <span className="text-fg-muted">
@@ -65,7 +65,9 @@ function ScoresPage() {
         )}
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild>
-            <Link to="/">Practice</Link>
+            <Link to="/practice/$skill/$type" params={{ skill: "speaking", type: "ra" }}>
+              Practice
+            </Link>
           </Button>
           <Button variant="outline" onClick={() => clear()}>
             Clear local history

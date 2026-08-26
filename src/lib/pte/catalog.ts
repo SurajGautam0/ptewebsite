@@ -354,6 +354,17 @@ export function typesForSkill(skill: Skill) {
   return QUESTION_TYPES.filter((t) => t.skill === skill);
 }
 
+export const DEFAULT_TYPE: Record<Skill, QuestionTypeId> = {
+  speaking: "ra",
+  writing: "swt",
+  reading: "rwfib",
+  listening: "sst",
+};
+
+export function typeHasAiScore(t: QuestionTypeMeta) {
+  return t.scored && (t.skill === "speaking" || t.skill === "writing" || t.id === "sst");
+}
+
 export const MOCK_SEQUENCE: { type: QuestionTypeId; count: number }[] = [
   { type: "intro", count: 1 },
   { type: "ra", count: 3 },

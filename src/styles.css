@@ -1,42 +1,50 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0e1014;
-  --color-ink-2: #161a21;
-  --color-ink-3: #1e232c;
-  --color-paper: #f4f1ea;
-  --color-paper-2: #fbf8f1;
-  --color-paper-3: #e7e1d6;
-  --color-steel: #6b8499;
-  --color-steel-2: #8fa4bc;
-  --color-navy: #1b2a41;
-  --color-navy-2: #243656;
-  --color-fg: #1a1916;
-  --color-fg-muted: #5c5852;
-  --color-fg-subtle: #8a847a;
-  --color-on-ink: #edeae4;
-  --color-on-ink-muted: #a8a49c;
-  --color-line: color-mix(in oklab, #1a1916 12%, transparent);
-  --color-line-strong: color-mix(in oklab, #1a1916 22%, transparent);
-  --color-line-ink: color-mix(in oklab, #edeae4 12%, transparent);
-  --color-record: #b42318;
-  --color-ok: #2f6b4f;
-  --color-warn: #9a6b2f;
+  --color-ink: #333333;
+  --color-ink-2: #3d3d3d;
+  --color-ink-3: #4a4a4a;
+  --color-paper: #ffffff;
+  --color-paper-2: #f7f8fa;
+  --color-paper-3: #eef1f4;
+  --color-steel: #8a9199;
+  --color-steel-2: #6b7380;
+  --color-navy: #1fc8c9;
+  --color-navy-2: #14b5b6;
+  --color-primary: #1fc8c9;
+  --color-primary-2: #14b5b6;
+  --color-primary-fg: #ffffff;
+  --color-hero: #e8f7f8;
+  --color-exam: #5d6d7e;
+  --color-exam-2: #4e5d6c;
+  --color-fg: #333333;
+  --color-fg-muted: #666666;
+  --color-fg-subtle: #999999;
+  --color-on-ink: #ffffff;
+  --color-on-ink-muted: #d7dde3;
+  --color-line: #eceef1;
+  --color-line-strong: #dde1e6;
+  --color-line-ink: #eceef1;
+  --color-gold: #ffc107;
+  --color-record: #e74c3c;
+  --color-ok: #22a06b;
+  --color-warn: #ff9800;
+  --color-ai: #ff7a3d;
 
-  --font-sans: "Figtree", "Segoe UI", system-ui, sans-serif;
-  --font-display: "Newsreader", "Iowan Old Style", "Palatino Linotype", serif;
+  --font-sans: "Source Sans 3", "Segoe UI", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --font-display: "Source Sans 3", "Segoe UI", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
 
   --shadow-border:
-    0px 0px 0px 1px rgba(26, 25, 22, 0.06),
-    0px 1px 2px -1px rgba(26, 25, 22, 0.06),
-    0px 2px 4px 0px rgba(26, 25, 22, 0.04);
+    0 1px 2px rgba(51, 51, 51, 0.04),
+    0 0 0 1px rgba(51, 51, 51, 0.06);
+  --shadow-card: 0 4px 16px rgba(51, 51, 51, 0.06);
 }
 
 @layer base {
@@ -73,16 +81,8 @@
 }
 
 @keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-    filter: blur(2px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes pulse-record {
@@ -109,4 +109,17 @@
 
 .exam-progress {
   transform-origin: left center;
+}
+
+.hero-wash {
+  background: linear-gradient(135deg, var(--color-hero) 0%, var(--color-paper) 58%);
+}
+
+.section-watermark {
+  font-size: clamp(4.5rem, 12vw, 7.5rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 0.85;
+  color: color-mix(in oklab, var(--color-primary) 22%, white);
+  user-select: none;
 }
