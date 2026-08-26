@@ -107,7 +107,7 @@ function PlayQuestion() {
             <Sparkles className="size-8 animate-spin" />
           </div>
           <h2 className="mt-6 text-2xl font-extrabold text-slate-800">
-            APEUni AI Marking In Progress
+            SurajPTE AI Marking In Progress
           </h2>
           <p className="mt-2 text-xs text-slate-500 leading-relaxed">
             Comparing your speech recognition transcript, pronunciation phonemes, oral fluency, and content alignment against Pearson PTE 2026 rubrics...

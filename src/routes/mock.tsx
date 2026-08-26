@@ -49,7 +49,7 @@ const MOCK_PACKS = [
   },
   {
     id: "mock-a",
-    title: "APEUni Scored Academic Mock Test A",
+    title: "SurajPTE Scored Academic Mock Test A",
     badge: "High Hit Rate 🔥",
     badgeVariant: "hot" as const,
     desc: "Curated from highest frequency Pearson exam questions in Melbourne and Sydney centers over the past 30 days.",
@@ -59,7 +59,7 @@ const MOCK_PACKS = [
   },
   {
     id: "mock-b",
-    title: "APEUni Scored Academic Mock Test B",
+    title: "SurajPTE Scored Academic Mock Test B",
     badge: "Target 79+ / 90",
     badgeVariant: "vip" as const,
     desc: "Designed for candidates aiming for Superior English band (PTE 79+). Challenging Reading & Writing blanks.",
@@ -138,7 +138,7 @@ function MockTest() {
             <div>
               <div className="flex items-center gap-2">
                 <span className="rounded bg-[#E6F7F1] px-2.5 py-0.5 text-xs font-bold text-[#00B074]">
-                  APEUni Mock Test Center
+                  SurajPTE Mock Test Center
                 </span>
                 <span className="text-xs font-medium text-slate-400">Pearson Simulation Engine</span>
               </div>
@@ -254,7 +254,7 @@ function MockTest() {
     return (
       <AppShell>
         <main className="mx-auto max-w-4xl px-4 py-10 space-y-8">
-          {/* ApeUni Official Mock Score Card */}
+          {/* SurajPTE Official Mock Score Card */}
           <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg">
             <div className="bg-gradient-to-r from-slate-900 to-slate-800 p-6 text-white sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-6">

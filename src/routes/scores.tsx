@@ -51,7 +51,7 @@ export function ScoresPage() {
   return (
     <AppShell>
       <main className="mx-auto max-w-5xl px-4 py-8 space-y-8">
-        {/* ApeUni Profile & Score Header Card */}
+        {/* SurajPTE Profile & Score Header Card */}
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md">
           <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-[#0A3D2C] p-6 text-white sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-6">
@@ -68,7 +68,7 @@ export function ScoresPage() {
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="rounded bg-[#00B074] px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-white">
-                      APEUni Student
+                      SurajPTE Student
                     </span>
                     <span className="flex items-center gap-1 rounded bg-amber-400/20 px-2 py-0.5 text-xs font-bold text-amber-300">
                       <Crown className="size-3" /> VIP Pro Active

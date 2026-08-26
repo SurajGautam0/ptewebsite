@@ -40,7 +40,7 @@ export function ExamShell({
 
   return (
     <div className="flex min-h-dvh flex-col bg-[#F4F6F9] text-slate-800">
-      {/* ApeUni Top Navigation Bar */}
+      {/* SurajPTE Top Navigation Bar */}
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white shadow-xs">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-3 sm:px-4">
           <div className="flex min-w-0 items-center gap-2.5">
@@ -55,7 +55,7 @@ export function ExamShell({
 
             <div className="flex items-center gap-2">
               <span className="rounded bg-[#E6F7F1] px-2 py-0.5 text-xs font-bold text-[#00B074]">
-                APEUni
+                SurajPTE
               </span>
               <div className="min-w-0">
                 <p className="truncate text-xs font-bold text-slate-800 sm:text-sm">
@@ -99,7 +99,7 @@ export function ExamShell({
           </div>
         </div>
 
-        {/* Dynamic ApeUni Timer Progress Line */}
+        {/* Dynamic SurajPTE Timer Progress Line */}
         <div className="h-1 w-full bg-slate-100">
           <div
             className="exam-progress h-full transition-[transform] duration-200 ease-linear"

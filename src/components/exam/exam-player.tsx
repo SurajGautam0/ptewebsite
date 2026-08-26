@@ -296,7 +296,7 @@ export function ExamPlayer({
         {q.instruction}
       </p>
 
-      {/* ApeUni Recording Visualizer Bar */}
+      {/* SurajPTE Recording Visualizer Bar */}
       {phase === "record" ? (
         <div className="mb-5 rounded-xl border border-rose-200 bg-rose-50/60 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 animate-in fade-in">
           <div className="flex items-center gap-3">
@@ -319,7 +319,7 @@ export function ExamPlayer({
         </div>
       ) : null}
 
-      {/* ApeUni Preparation Countdown Bar */}
+      {/* SurajPTE Preparation Countdown Bar */}
       {phase === "prep" ? (
         <div className="mb-5 rounded-xl border border-[#00B074]/30 bg-[#E6F7F1] p-4 flex items-center justify-between gap-3 animate-in fade-in">
           <div className="flex items-center gap-2.5">
@@ -365,7 +365,7 @@ export function ExamPlayer({
         </div>
       ) : null}
 
-      {/* ApeUni Bottom Toolbar Actions */}
+      {/* SurajPTE Bottom Toolbar Actions */}
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
         <div className="flex flex-wrap items-center gap-2">
           {allowReplay && needsAudio(q) && audioDone ? (

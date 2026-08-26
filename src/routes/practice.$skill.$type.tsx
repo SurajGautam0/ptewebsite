@@ -97,7 +97,7 @@ function PracticeTypeBank() {
   return (
     <PracticeChrome skill={skill as Skill} typeId={type}>
       <main className="space-y-4">
-        {/* ApeUni Question Type Header Card */}
+        {/* SurajPTE Question Type Header Card */}
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="space-y-1">
@@ -150,7 +150,7 @@ function PracticeTypeBank() {
           </div>
         </div>
 
-        {/* ApeUni Filter & Search Toolbar */}
+        {/* SurajPTE Filter & Search Toolbar */}
         <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-xs">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {/* Filter Pills */}
@@ -205,7 +205,7 @@ function PracticeTypeBank() {
           </div>
         </div>
 
-        {/* ApeUni Question Items Table */}
+        {/* SurajPTE Question Items Table */}
         <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
           {rows.length === 0 ? (
             <div className="px-4 py-16 text-center text-sm text-slate-500">

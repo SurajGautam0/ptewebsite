@@ -97,39 +97,39 @@ function Home() {
             <div className="stagger-in space-y-5">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#00B074]/30 bg-white px-3 py-1 text-xs font-semibold text-[#00B074] shadow-xs">
                 <span className="flex size-2 rounded-full bg-[#00B074] animate-ping" />
-                <span>APEUni PTE AI Scoring Platform 2026</span>
+                <span>SurajPTE AI Scoring Platform 2026</span>
               </div>
 
               <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:leading-[1.15]">
-                Practice PTE with{" "}
-                <span className="text-[#00B074] underline decoration-[#00B074]/30 decoration-wavy">
-                  Pearson-Grade AI Scoring
+                Master PTE Academic with{" "}
+                <span className="text-[#00B074]">
+                  SurajPTE AI Scoring
                 </span>
               </h1>
 
               <p className="max-w-xl text-base text-slate-600 leading-relaxed">
-                Join 1,200,000+ test takers worldwide. Master all 20 question types including{" "}
+                Join 1,200,000+ test takers worldwide. Practice all 20 question types including{" "}
                 <strong className="text-slate-800">SGD (Summarize Group Discussion)</strong> and{" "}
-                <strong className="text-slate-800">RTS (Respond to a Situation)</strong> with instant word-level pronunciation, fluency diagnostics, and 90-score templates.
+                <strong className="text-slate-800">RTS (Respond to a Situation)</strong> with instant word-level pronunciation, oral fluency diagnostics, and 90-score templates.
               </p>
 
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-3 pt-2">
-                <Button size="lg" className="bg-[#00B074] hover:bg-[#009B66] text-white shadow-md" asChild>
+                <Button size="lg" className="bg-[#00B074] hover:bg-[#009B66] text-white shadow-md font-semibold" asChild>
                   <Link to="/practice/$skill/$type" params={{ skill: "speaking", type: "ra" }}>
                     <Mic className="size-4 mr-1.5" />
                     Start Free Practice
                   </Link>
                 </Button>
 
-                <Button size="lg" variant="outline" className="border-orange-200 bg-orange-50/50 text-orange-600 hover:bg-orange-50 hover:border-orange-300" asChild>
+                <Button size="lg" variant="outline" className="border-orange-200 bg-orange-50/50 text-orange-600 hover:bg-orange-50 hover:border-orange-300 font-semibold" asChild>
                   <Link to="/practice/$skill/$type" params={{ skill: "speaking", type: "ra" }}>
                     <Flame className="size-4 mr-1.5 fill-orange-500 text-orange-500" />
                     Weekly Forecast
                   </Link>
                 </Button>
 
-                <Button size="lg" variant="outline" className="border-slate-300 bg-white hover:bg-slate-50 text-slate-700" asChild>
+                <Button size="lg" variant="outline" className="border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold" asChild>
                   <Link to="/mock">
                     <Trophy className="size-4 mr-1.5 text-amber-500" />
                     AI Mock Test
@@ -156,7 +156,7 @@ function Home() {
               </form>
             </div>
 
-            {/* Right Card: ApeUni Study Cockpit & Diagnostic Gauge */}
+            {/* Right Card: SurajPTE Study Cockpit & Diagnostic Gauge */}
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xl relative">
               <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                 <div className="flex items-center gap-2">
@@ -239,7 +239,7 @@ function Home() {
         </div>
       </section>
 
-      {/* 2. ApeUni Platform Live Metrics Bar */}
+      {/* 2. SurajPTE Platform Live Metrics Bar */}
       <section className="border-y border-slate-200 bg-white py-6">
         <div className="mx-auto max-w-6xl px-4">
           <div className="grid grid-cols-2 gap-4 text-center sm:grid-cols-4">
@@ -263,7 +263,7 @@ function Home() {
         </div>
       </section>
 
-      {/* 3. Four Main Skill Centers (ApeUni Question Grid) */}
+      {/* 3. Four Main Skill Centers (SurajPTE Question Grid) */}
       <section className="mx-auto max-w-6xl px-4 py-12">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -371,7 +371,7 @@ function Home() {
         </div>
       </section>
 
-      {/* 4. ApeUni Weekly Prediction & High Frequency Bank */}
+      {/* 4. SurajPTE Weekly Prediction & High Frequency Bank */}
       <section className="bg-slate-50/80 border-y border-slate-200 py-12">
         <div className="mx-auto max-w-6xl px-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -467,11 +467,11 @@ function Home() {
         </div>
       </section>
 
-      {/* 5. ApeUni Study Tools Suite */}
+      {/* 5. SurajPTE Study Tools Suite */}
       <section className="mx-auto max-w-6xl px-4 py-14">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="rounded-full bg-[#E6F7F1] px-3 py-1 text-xs font-bold text-[#00B074]">
-            ApeUni Study Ecosystem
+            SurajPTE Study Ecosystem
           </span>
           <h2 className="mt-2 text-3xl font-extrabold text-slate-900">
             Everything You Need to Score 79+ / 90
@@ -507,7 +507,7 @@ function Home() {
             </div>
             <h3 className="mt-4 text-base font-bold text-slate-800">PTE 90-Score Proven Templates</h3>
             <p className="mt-2 text-xs text-slate-500 leading-relaxed">
-              Official ApeUni templates for Describe Image, Re-tell Lecture, Summarize Group Discussion, and Essay Writing.
+              Official SurajPTE templates for Describe Image, Re-tell Lecture, Summarize Group Discussion, and Essay Writing.
             </p>
             <Link
               to="/practice/$skill/$type"
@@ -596,7 +596,7 @@ function Home() {
             <span className="rounded bg-[#00B074] px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
               Target 79+ / 90
             </span>
-            <h3 className="mt-2 text-2xl font-bold">Ready to achieve your target PTE score?</h3>
+            <h3 className="mt-2 text-2xl font-bold">Ready to achieve your target PTE score with SurajPTE?</h3>
             <p className="mt-1 text-sm text-slate-400">
               Practice with real questions, authentic timers, and instant AI scores on any device.
             </p>
@@ -611,4 +611,5 @@ function Home() {
     </AppShell>
   );
 }
+
 

@@ -201,7 +201,7 @@ export function SiteHeader() {
                     PTE
                   </div>
                   <div>
-                    <p className="font-semibold text-slate-800">ApeUni Student</p>
+                    <p className="font-semibold text-slate-800">SurajPTE Student</p>
                     <p className="text-xs text-slate-400">Target Score: 79+</p>
                   </div>
                 </div>
@@ -364,8 +364,8 @@ function PracticeMega({ onPick }: { onPick: () => void }) {
             <Sparkles className="size-4" />
           </span>
           <div>
-            <h4 className="text-sm font-bold text-slate-800">ApeUni PTE Question Bank</h4>
-            <p className="text-xs text-slate-400">All 20 scored item types with Pearson AI precision scoring</p>
+            <h4 className="text-sm font-bold text-slate-800">SurajPTE Question Bank</h4>
+            <p className="text-xs text-slate-400">All 20 scored item types with official Pearson AI precision scoring</p>
           </div>
         </div>
         <Link
@@ -440,14 +440,14 @@ export function SiteFooter() {
           <div className="lg:col-span-1 space-y-3">
             <BrandLockup />
             <p className="text-xs leading-relaxed text-slate-500">
-              The #1 AI practice platform for PTE Academic &amp; PTE Core test takers worldwide. 99.8% scoring precision.
+              The premier AI practice platform for PTE Academic &amp; Core test takers worldwide. 99.8% scoring precision.
             </p>
             <div className="flex items-center gap-2 pt-2">
               <span className="rounded bg-[#E6F7F1] px-2 py-1 text-[11px] font-bold text-[#00B074]">
                 August 2026 Ready
               </span>
               <span className="rounded bg-orange-50 px-2 py-1 text-[11px] font-bold text-orange-600">
-                100% Real Exam Bank
+                Real Exam Bank
               </span>
             </div>
           </div>
@@ -475,7 +475,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-6 text-xs text-slate-400 sm:flex-row">
-          <p>&copy; {new Date().getFullYear()} APEUni PTE AI Practice Platform. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} SurajPTE AI Practice Platform. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <Link to="/" className="hover:text-slate-600">Privacy Policy</Link>
             <Link to="/" className="hover:text-slate-600">Terms of Service</Link>

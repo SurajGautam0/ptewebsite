@@ -99,14 +99,14 @@ export function ScorePanel({
       user: "Rajesh_Kumar",
       avatar: "RK",
       time: "3 days ago",
-      text: "Following the ApeUni 90-score template structure really helped me boost my oral fluency from 58 to 82.",
+      text: "Following the SurajPTE 90-score template structure really helped me boost my oral fluency from 58 to 82.",
       likes: 12,
     },
   ];
 
   return (
     <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md">
-      {/* ApeUni Result Header */}
+      {/* SurajPTE Result Header */}
       <div className="border-b border-slate-100 bg-gradient-to-r from-slate-900 to-slate-800 p-6 text-white">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
@@ -123,7 +123,7 @@ export function ScorePanel({
             <div>
               <div className="flex items-center gap-2">
                 <span className="rounded bg-[#00B074] px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-white">
-                  APEUni AI Score
+                  SurajPTE AI Score
                 </span>
                 {result.ai ? (
                   <span className="flex items-center gap-1 rounded bg-purple-500/20 px-2 py-0.5 text-xs font-bold text-purple-300">
@@ -160,7 +160,7 @@ export function ScorePanel({
         </div>
       </div>
 
-      {/* ApeUni Navigation Tabs */}
+      {/* SurajPTE Navigation Tabs */}
       <div className="flex overflow-x-auto border-b border-slate-200 bg-slate-50 px-4">
         {[
           { id: "score", label: "🤖 AI Score Breakdown", icon: Sparkles },
@@ -216,14 +216,14 @@ export function ScorePanel({
           <div className="rounded-xl border border-[#00B074]/30 bg-[#E6F7F1]/60 p-4">
             <div className="flex items-center gap-2 text-xs font-bold text-[#00B074]">
               <Sparkles className="size-4" />
-              <span>APEUni AI Diagnostic Analysis</span>
+              <span>SurajPTE AI Diagnostic Analysis</span>
             </div>
             <p className="mt-1.5 text-xs text-slate-700 leading-relaxed font-medium">
               {result.feedback}
             </p>
           </div>
 
-          {/* Word-by-word pronunciation highlights (ApeUni's most famous feature!) */}
+          {/* Word-by-word pronunciation highlights (SurajPTE's most famous feature!) */}
           {result.highlights?.length ? (
             <div className="rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 pb-2 text-xs">
@@ -311,7 +311,7 @@ export function ScorePanel({
         </div>
       ) : null}
 
-      {/* Tab 3: ApeUni 90-Score Template */}
+      {/* Tab 3: SurajPTE 90-Score Template */}
       {activeTab === "template" ? (
         <div className="p-6 space-y-4">
           <div className="flex items-center gap-2">
@@ -320,7 +320,7 @@ export function ScorePanel({
             </span>
             <div>
               <h4 className="text-sm font-bold text-slate-800">
-                ApeUni Proven 90-Score Structure Template
+                SurajPTE Proven 90-Score Structure Template
               </h4>
               <p className="text-xs text-slate-400">Guaranteed oral fluency and content maximization</p>
             </div>
@@ -433,7 +433,7 @@ export function ScorePanel({
         </div>
       ) : null}
 
-      {/* ApeUni Bottom Actions Bar */}
+      {/* SurajPTE Bottom Actions Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 p-4 sm:p-5">
         <div className="flex flex-wrap items-center gap-2">
           {onRetry ? (
