@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Meridian PTE",
+      "hasCanvas": false,
+      "bodyTextLen": 1330,
+      "bodyTextHash": "8b4f0dc40e248bae88173eee209b9827ec0ae46a4a61389721fddda076857dbf",
+      "bodyTextPrefix": "M Meridian PTE Practice Scores PTE ACADEMIC · AUGUST 2026 Practi",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Meridian PTE",
+      "hasCanvas": false,
+      "bodyTextLen": 1330,
+      "bodyTextHash": "8b4f0dc40e248bae88173eee209b9827ec0ae46a4a61389721fddda076857dbf",
+      "bodyTextPrefix": "M Meridian PTE Practice Scores PTE ACADEMIC · AUGUST 2026 Practi",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
