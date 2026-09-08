@@ -296,19 +296,57 @@ export function ExamPlayer({
         {q.instruction}
       </p>
 
+      {/* ── WHAT TO DO NOW ── Clear phase-based action guide */}
+      {phase === "audio" && !audioDone ? (
+        <div className="mb-5 flex items-start gap-3.5 rounded-xl border border-blue-200 bg-blue-50 p-4 animate-in fade-in">
+          <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600">
+            <Volume2 className="size-5" />
+          </div>
+          <div>
+            <p className="text-sm font-bold text-blue-800">🎧 Listen carefully to the audio</p>
+            <p className="mt-0.5 text-xs text-blue-600">
+              The audio is playing automatically. Do <strong>not</strong> speak yet — listen to every word. You {allowReplay ? "can replay once after" : "cannot replay this in the real exam"}.
+            </p>
+          </div>
+        </div>
+      ) : null}
+
+      {phase === "prep" ? (
+        <div className="mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-[#00B074]/30 bg-[#E6F7F1] p-4 animate-in fade-in">
+          <div className="flex items-start gap-3.5">
+            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#00B074] text-white font-bold text-sm">
+              {remaining}
+            </div>
+            <div>
+              <p className="text-sm font-bold text-[#00B074]">📖 Preparation Time — Read &amp; Plan</p>
+              <p className="mt-0.5 text-xs text-slate-600">
+                Read the text aloud mentally. Plan your response. Recording starts automatically in <strong>{remaining}s</strong>.
+              </p>
+            </div>
+          </div>
+          <Button
+            size="xs"
+            variant="default"
+            onClick={() => void beginRecord()}
+            className="bg-[#00B074] hover:bg-[#009B66] shrink-0"
+          >
+            <Mic className="size-3.5 mr-1" /> Start Recording Now
+          </Button>
+        </div>
+      ) : null}
+
       {/* SurajPTE Recording Visualizer Bar */}
       {phase === "record" ? (
         <div className="mb-5 rounded-xl border border-rose-200 bg-rose-50/60 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 animate-in fade-in">
-          <div className="flex items-center gap-3">
-            <span className="flex size-3.5 rounded-full bg-rose-600 animate-ping" />
+          <div className="flex items-start gap-3.5">
+            <span className="mt-1 flex size-3.5 shrink-0 rounded-full bg-rose-600 animate-ping" />
             <div>
-              <p className="text-sm font-bold text-rose-700">Microphone Recording Active</p>
-              <p className="text-xs text-rose-500">Speak naturally at 140–160 words/min without long pauses</p>
+              <p className="text-sm font-bold text-rose-700">🎙️ Speak now — Microphone is Recording</p>
+              <p className="text-xs text-rose-500 mt-0.5">Speak clearly at a natural pace (140–160 words/min). Avoid long pauses. Stops automatically at {q.recordSeconds || 15}s.</p>
             </div>
           </div>
-
           {/* Pulsing Audio Equalizer Waves */}
-          <div className="flex items-center gap-1.5 h-6">
+          <div className="flex items-center gap-1.5 h-6 shrink-0">
             <span className="w-1 bg-rose-500 rounded-full animate-[sound-wave-1_0.6s_ease-in-out_infinite]" />
             <span className="w-1 bg-rose-500 rounded-full animate-[sound-wave-2_0.8s_ease-in-out_infinite]" />
             <span className="w-1 bg-rose-500 rounded-full animate-[sound-wave-3_0.5s_ease-in-out_infinite]" />
@@ -319,26 +357,18 @@ export function ExamPlayer({
         </div>
       ) : null}
 
-      {/* SurajPTE Preparation Countdown Bar */}
-      {phase === "prep" ? (
-        <div className="mb-5 rounded-xl border border-[#00B074]/30 bg-[#E6F7F1] p-4 flex items-center justify-between gap-3 animate-in fade-in">
-          <div className="flex items-center gap-2.5">
-            <div className="flex size-7 items-center justify-center rounded-full bg-[#00B074] text-white font-bold text-xs">
-              {remaining}
-            </div>
-            <div>
-              <p className="text-sm font-bold text-[#00B074]">Preparation Time: {remaining}s remaining</p>
-              <p className="text-xs text-slate-500">Read through the prompt and organize your thoughts.</p>
-            </div>
+      {phase === "answer" && !needsMic(q) ? (
+        <div className="mb-5 flex items-start gap-3.5 rounded-xl border border-purple-200 bg-purple-50 p-4 animate-in fade-in">
+          <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-purple-100 text-purple-600">
+            <FileText className="size-5" />
           </div>
-          <Button
-            size="xs"
-            variant="default"
-            onClick={() => void beginRecord()}
-            className="bg-[#00B074] hover:bg-[#009B66]"
-          >
-            Start Now
-          </Button>
+          <div>
+            <p className="text-sm font-bold text-purple-800">✍️ Answer the question below</p>
+            <p className="mt-0.5 text-xs text-purple-600">
+              Complete your response in the area below, then click <strong>Submit &amp; Score</strong> to get your AI score.
+              {q.minWords ? ` Aim for ${q.minWords}–${q.maxWords} words.` : ""}
+            </p>
+          </div>
         </div>
       ) : null}
 
